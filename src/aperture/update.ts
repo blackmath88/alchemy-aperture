@@ -119,6 +119,12 @@ export const init: Runtime.ApplicationInit<Model, Message> = () => ({ model: ini
 // UPDATE
 export const update = (model: Model, message: Message) =>
   Message.match<Update.Return<Model, Message>>(message, {
+    SelectedViewMode: ({ viewMode }) => ({
+      model: modifyFields(model, {
+        viewMode: () => viewMode,
+      }),
+    }),
+
     SelectedProfile: ({ profile }) =>
       RequestPhase.guards.Working(model.phase)
         ? { model }

@@ -37,6 +37,12 @@ export const GraphNodeId = Schema.Literals([
 ])
 export type GraphNodeId = typeof GraphNodeId.Type
 
+export const ViewMode = defineTaggedUnion({
+  ObservingWorkspace: {},
+  InfrastructureResearch: {},
+})
+export type ViewMode = typeof ViewMode.Type
+
 export const RequestPhase = defineTaggedUnion({
   Idle: {},
   Working: { action: Action },
@@ -171,6 +177,7 @@ export const snapshotOf = (wire: WireResponse): Snapshot => ({
 })
 
 export const Model = Schema.Struct({
+  viewMode: ViewMode,
   profile: Profile,
   engine: EngineMode,
   adapter: SdkAdapter,
@@ -186,6 +193,7 @@ export const Model = Schema.Struct({
 export type Model = typeof Model.Type
 
 export const initialModel: Model = {
+  viewMode: ViewMode.ObservingWorkspace(),
   profile: 'personal',
   engine: 'alchemy',
   adapter: 'generated-distilled-sdk',

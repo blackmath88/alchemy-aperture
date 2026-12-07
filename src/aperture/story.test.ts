@@ -5,6 +5,7 @@ import {
   Message,
   Request,
   RequestPhase,
+  ViewMode,
   WireResponse,
   apparatusStateOf,
   initialModel,
@@ -68,6 +69,33 @@ describe('APERTURE request lifecycle', () => {
     )
     expect(RequestPhase.guards.Failed(rejected.model.phase)).toBe(true)
     expect(update(rejected.model, Message.ClickedAction({ action: 'revoke' })).commands).toHaveLength(1)
+  })
+
+  test('view mode defaults to ObservingWorkspace and toggles cleanly without discarding state', () => {
+    expect(ViewMode.guards.ObservingWorkspace(initialModel.viewMode)).toBe(true)
+    story(
+      update,
+      given({
+        ...initialModel,
+        profile: 'institution',
+        maybeSnapshot: Option.some(leasedSnapshot),
+        leaseRemainingSeconds: 12,
+      }),
+      message(Message.SelectedViewMode({ viewMode: ViewMode.InfrastructureResearch() })),
+      Command.expectNone(),
+      model(current => {
+        expect(ViewMode.guards.InfrastructureResearch(current.viewMode)).toBe(true)
+        expect(current.profile).toBe('institution')
+        expect(current.leaseRemainingSeconds).toBe(12)
+        expect(Option.isSome(current.maybeSnapshot)).toBe(true)
+      }),
+      message(Message.SelectedViewMode({ viewMode: ViewMode.ObservingWorkspace() })),
+      Command.expectNone(),
+      model(current => {
+        expect(ViewMode.guards.ObservingWorkspace(current.viewMode)).toBe(true)
+        expect(current.leaseRemainingSeconds).toBe(12)
+      }),
+    )
   })
 
   test('profile edits discard the previous apparatus receipt and update graph projection', () => {

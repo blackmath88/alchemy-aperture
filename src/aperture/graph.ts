@@ -8,6 +8,7 @@ import {
   type Profile,
   RequestPhase,
   type SdkAdapter,
+  ViewMode,
 } from './model'
 
 export type NodeTone = 'idle' | 'planned' | 'bound' | 'drifted' | 'blocked' | 'released' | 'active'
@@ -30,6 +31,10 @@ export interface ApparatusState {
   readonly hasLeaseGate: boolean
   readonly isBlocked: boolean
   readonly isWorking: boolean
+  readonly isBound: boolean
+  readonly isReleased: boolean
+  readonly driftDetected: boolean
+  readonly retainedCount: number
   readonly summary: string
   readonly nodes: {
     readonly study: ApparatusNodeState
@@ -50,7 +55,6 @@ const findResourceAction = (
     resource => resource.action,
   )
 
-// Pure state-projection function driving the interactive SVG Apparatus & Resource Graph Diagram.
 export const apparatusStateOf = (model: Model): ApparatusState => {
   const isBlocked = model.profile === 'blocked'
   const hasMirror = model.profile === 'personal-backup'
@@ -94,11 +98,9 @@ export const apparatusStateOf = (model: Model): ApparatusState => {
         ? 'released'
         : isBound
           ? 'bound'
-          : Option.isSome(bindingAction)
+          : Option.isSome(bindingAction) || model.simulationReady
             ? 'planned'
-            : model.simulationReady
-              ? 'planned'
-              : 'idle'
+            : 'idle'
 
   const bindingStatusLabel = isBlocked
     ? 'REFUSED (NO V)'
@@ -153,10 +155,7 @@ export const apparatusStateOf = (model: Model): ApparatusState => {
                   : 'VACANT',
         })
 
-  const archiveTone = (
-    actionOpt: Option.Option<string>,
-    enabled: boolean,
-  ): NodeTone =>
+  const archiveTone = (actionOpt: Option.Option<string>, enabled: boolean): NodeTone =>
     !enabled
       ? 'idle'
       : isBlocked
@@ -195,15 +194,15 @@ export const apparatusStateOf = (model: Model): ApparatusState => {
       : 'Handwritten Alpaca Fallback'
 
   const summary = isBlocked
-    ? 'Capability gate refused Pip-8 before planning or Alpaca dispatch.'
+    ? 'Protocol preflight refused Pip-8 before planning or camera dispatch.'
     : driftDetected
-      ? 'InstrumentBinding drift or miswire active — inspect Preview plan and Apply to repair.'
+      ? 'InstrumentBinding drift or miswire active — run Preview plan and Apply to repair.'
       : isReleased
         ? `Managed markers released while retaining ${retainedCount} observation archive(s).`
         : Option.match(maybeObservation, {
             onNone: () =>
               isBound
-                ? `Apparatus ready via ${model.engine === 'alchemy' ? 'native Alchemy' : 'manual Effect'}; exposure stays explicit.`
+                ? `Apparatus ready via ${model.engine === 'alchemy' ? 'native Alchemy' : 'manual Effect'}; exposure remains explicit.`
                 : 'Preview a plan to inspect resource deltas without mutating files or taking an exposure.',
             onSome: obs =>
               `Observed run ${obs.runId.slice(0, 8)} via ${adapterLabel} with 0 scienceWorkflow edits.`,
@@ -217,6 +216,10 @@ export const apparatusStateOf = (model: Model): ApparatusState => {
     hasLeaseGate,
     isBlocked,
     isWorking,
+    isBound,
+    isReleased,
+    driftDetected,
+    retainedCount,
     summary,
     nodes: {
       study: {
@@ -227,7 +230,7 @@ export const apparatusStateOf = (model: Model): ApparatusState => {
         tone: isBlocked ? 'blocked' : Option.isSome(maybeObservation) ? 'active' : 'bound',
         provenance: 'Effect Context.Service consumer (Camera + Archive)',
         detail:
-          'Consumes Camera and Archive services only. Identical code runs across personal, mirrored backup, institutional lease, Alchemy, manual Effect, and both Alpaca adapters.',
+          'Consumes Camera and Archive services only. Identical code runs across personal, mirrored archive, institutional lease, Alchemy, manual Effect, and both Alpaca adapters.',
       },
       binding: {
         id: 'binding',
@@ -282,12 +285,12 @@ export const apparatusStateOf = (model: Model): ApparatusState => {
       archive2: {
         id: 'archive2',
         title: 'Archive2 (Mirror)',
-        subtitle: hasMirror ? 'personal-backup/mirror' : 'Enable alternate profile',
+        subtitle: hasMirror ? 'personal-backup/mirror' : 'Enable Kestrel-30 Mirror',
         statusLabel: archiveLabel(archive2Action, hasMirror),
         tone: archiveTone(archive2Action, hasMirror),
         provenance: 'Byte-identical mirror archive added without editing scienceWorkflow',
         detail:
-          'Added solely by switching profile to Kestrel-30 / alternate. Alchemy plans Archive2 creation while scienceWorkflow stays untouched.',
+          'Added solely by selecting Kestrel-30 Mirror. Alchemy plans Archive2 creation while scienceWorkflow stays untouched.',
       },
     },
   }
@@ -295,25 +298,25 @@ export const apparatusStateOf = (model: Model): ApparatusState => {
 
 const strokeForTone = (tone: NodeTone): string =>
   Match.value(tone).pipe(
-    Match.when('active', () => '#e4b66c'),
-    Match.when('bound', () => '#8bd4c3'),
-    Match.when('planned', () => '#6da6b8'),
-    Match.when('drifted', () => '#f0a16a'),
-    Match.when('blocked', () => '#f0a19a'),
-    Match.when('released', () => '#9ca8b0'),
-    Match.when('idle', () => '#445760'),
+    Match.when('active', () => '#E6B35A'),
+    Match.when('bound', () => '#4ECDC4'),
+    Match.when('planned', () => '#6898A8'),
+    Match.when('drifted', () => '#E5534B'),
+    Match.when('blocked', () => '#E5534B'),
+    Match.when('released', () => '#8C9AA6'),
+    Match.when('idle', () => '#2B3642'),
     Match.exhaustive,
   )
 
 const fillForTone = (tone: NodeTone): string =>
   Match.value(tone).pipe(
-    Match.when('active', () => '#272318'),
-    Match.when('bound', () => '#172d2b'),
-    Match.when('planned', () => '#16252f'),
-    Match.when('drifted', () => '#302218'),
-    Match.when('blocked', () => '#341e21'),
-    Match.when('released', () => '#1b2429'),
-    Match.when('idle', () => '#111b21'),
+    Match.when('active', () => '#1B170F'),
+    Match.when('bound', () => '#0F1C1E'),
+    Match.when('planned', () => '#101820'),
+    Match.when('drifted', () => '#211214'),
+    Match.when('blocked', () => '#211214'),
+    Match.when('released', () => '#13191F'),
+    Match.when('idle', () => '#0D1217'),
     Match.exhaustive,
   )
 
@@ -342,50 +345,276 @@ const renderSvgNode = (
         h.Y(String(y)),
         h.Width(String(width)),
         h.Height(String(height)),
-        h.Rx('6'),
-        h.Ry('6'),
+        h.Rx('3'),
+        h.Ry('3'),
         h.Fill(fill),
-        h.Stroke(selected ? '#e9ebe3' : stroke),
-        h.StrokeWidth(selected ? '2.2' : '1.4'),
+        h.Stroke(selected ? '#EFF3F5' : stroke),
+        h.StrokeWidth(selected ? '1.8' : '1.2'),
         ...(node.tone === 'planned' || node.tone === 'released'
-          ? [h.StrokeDasharray('5 3')]
+          ? [h.StrokeDasharray('4 3')]
           : []),
       ]),
       h.circle([
-        h.Cx(String(x + 14)),
-        h.Cy(String(y + 18)),
-        h.R('4'),
+        h.Cx(String(x + 13)),
+        h.Cy(String(y + 17)),
+        h.R('3.5'),
         h.Fill(stroke),
       ]),
       h.text(
         [
-          h.X(String(x + 25)),
-          h.Y(String(y + 22)),
-          h.Fill('#e9ebe3'),
+          h.Class('svg-node-title'),
+          h.X(String(x + 23)),
+          h.Y(String(y + 21)),
+          h.Fill('#EFF3F5'),
           h.FontSize('12'),
         ],
         [node.title],
       ),
       h.text(
         [
+          h.Class('svg-node-sub'),
           h.X(String(x + 12)),
-          h.Y(String(y + 40)),
-          h.Fill('#a2b0b5'),
+          h.Y(String(y + 39)),
+          h.Fill('#8C9AA6'),
           h.FontSize('10'),
         ],
         [node.subtitle],
       ),
       h.text(
         [
+          h.Class('svg-node-status'),
           h.X(String(x + 12)),
-          h.Y(String(y + 57)),
-          h.Fill(stroke),
+          h.Y(String(y + 55)),
+          h.Fill(stroke === '#2B3642' ? '#8C9AA6' : stroke),
           h.FontSize('9.5'),
         ],
         [node.statusLabel],
       ),
     ],
   )
+}
+
+const renderCompactBox = (
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+  title: string,
+  meta: string,
+  tone: NodeTone,
+  dimmed: boolean,
+  nodeId: GraphNodeId,
+  h: H,
+) => {
+  const stroke = strokeForTone(tone)
+  const fill = fillForTone(tone)
+  const labelColor = stroke === '#2B3642' ? '#8C9AA6' : stroke
+  return h.g(
+    [
+      h.Class(`graph-node ${dimmed ? 'dimmed' : ''}`),
+      h.OnClick(Message.SelectedGraphNode({ node: nodeId })),
+    ],
+    [
+      h.rect([
+        h.X(String(x)),
+        h.Y(String(y)),
+        h.Width(String(width)),
+        h.Height(String(height)),
+        h.Rx('3'),
+        h.Ry('3'),
+        h.Fill(fill),
+        h.Stroke(stroke),
+        h.StrokeWidth('1.1'),
+        ...(tone === 'planned' || tone === 'released' ? [h.StrokeDasharray('4 3')] : []),
+      ]),
+      h.circle([
+        h.Cx(String(x + 12)),
+        h.Cy(String(y + height / 2)),
+        h.R('3'),
+        h.Fill(stroke),
+      ]),
+      h.text(
+        [
+          h.Class('svg-node-title'),
+          h.X(String(x + 22)),
+          h.Y(String(y + height / 2 + 4)),
+          h.Fill('#EFF3F5'),
+          h.FontSize('11.5'),
+        ],
+        [title],
+      ),
+      h.text(
+        [
+          h.Class('svg-node-status'),
+          h.X(String(x + width - 10)),
+          h.Y(String(y + height / 2 + 3.5)),
+          h.TextAnchor('end'),
+          h.Fill(labelColor),
+          h.FontSize('9.5'),
+        ],
+        [meta],
+      ),
+    ],
+  )
+}
+
+export const apparatusCompactStripView = (model: Model, h: H) => {
+  const graph = apparatusStateOf(model)
+  const archiveTitle = graph.hasMirror ? 'Archive1 + Mirror' : 'Archive1'
+  const archiveStatus = graph.hasMirror
+    ? `${graph.nodes.archive1.statusLabel} · 2`
+    : graph.nodes.archive1.statusLabel
+
+  return h.section([h.Class('topology-strip'), h.AriaLabel('Apparatus topology overview')], [
+    h.div([h.Class('topology-strip-head')], [
+      h.div([h.Class('topology-strip-title')], [
+        h.h2([], ['Apparatus topology']),
+        h.span([h.Class('topology-strip-summary')], [graph.summary]),
+      ]),
+      h.button(
+        [
+          h.Type('button'),
+          h.Class('quiet-link'),
+          h.OnClick(Message.SelectedViewMode({ viewMode: ViewMode.InfrastructureResearch() })),
+        ],
+        ['Full topology & node inspector →'],
+      ),
+    ]),
+    h.svg(
+      [
+        h.Class('topology-compact-svg'),
+        h.ViewBox('0 0 1080 96'),
+        h.Role('img'),
+        h.AriaLabel(
+          `Apparatus topology: InstrumentBinding and ${archiveTitle} feed Camera Layer and Lease Boundary into scienceWorkflow with 0 edits. ${graph.summary}`,
+        ),
+      ],
+      [
+        h.line([
+          h.X1('296'),
+          h.Y1('26'),
+          h.X2('368'),
+          h.Y2('26'),
+          h.Stroke(strokeForTone(graph.nodes.binding.tone)),
+          h.StrokeWidth('1.3'),
+        ]),
+        h.path([
+          h.D('M 296 70 L 332 70 L 332 88 L 710 88 L 710 62 L 748 62'),
+          h.Fill('none'),
+          h.Stroke(strokeForTone(graph.nodes.archive1.tone)),
+          h.StrokeWidth('1.3'),
+        ]),
+        h.path([
+          h.D('M 672 26 L 710 26 L 710 38 L 748 38'),
+          h.Fill('none'),
+          h.Stroke(strokeForTone(graph.nodes.camera.tone)),
+          h.StrokeWidth('1.3'),
+        ]),
+        h.path([
+          h.D('M 672 70 L 700 70 L 700 50 L 748 50'),
+          h.Fill('none'),
+          h.Stroke(strokeForTone(graph.nodes.lease.tone)),
+          h.StrokeWidth('1.2'),
+          ...(graph.hasLeaseGate ? [] : [h.StrokeDasharray('3 3')]),
+        ]),
+        renderCompactBox(
+          8,
+          9,
+          288,
+          34,
+          'InstrumentBinding',
+          graph.nodes.binding.statusLabel,
+          graph.nodes.binding.tone,
+          false,
+          'binding',
+          h,
+        ),
+        renderCompactBox(
+          8,
+          53,
+          288,
+          34,
+          archiveTitle,
+          archiveStatus,
+          graph.nodes.archive1.tone,
+          false,
+          graph.hasMirror ? 'archive2' : 'archive1',
+          h,
+        ),
+        renderCompactBox(
+          368,
+          9,
+          304,
+          34,
+          'Camera Layer',
+          graph.nodes.camera.statusLabel,
+          graph.nodes.camera.tone,
+          false,
+          'camera',
+          h,
+        ),
+        renderCompactBox(
+          368,
+          53,
+          304,
+          34,
+          'Lease Boundary',
+          graph.nodes.lease.statusLabel,
+          graph.nodes.lease.tone,
+          !graph.hasLeaseGate,
+          'lease',
+          h,
+        ),
+        h.g(
+          [
+            h.Class('graph-node'),
+            h.OnClick(Message.SelectedGraphNode({ node: 'study' })),
+          ],
+          [
+            h.rect([
+              h.X('748'),
+              h.Y('14'),
+              h.Width('324'),
+              h.Height('68'),
+              h.Rx('3'),
+              h.Ry('3'),
+              h.Fill(fillForTone(graph.nodes.study.tone)),
+              h.Stroke(strokeForTone(graph.nodes.study.tone)),
+              h.StrokeWidth('1.3'),
+            ]),
+            h.circle([
+              h.Cx('762'),
+              h.Cy('35'),
+              h.R('3.5'),
+              h.Fill(strokeForTone(graph.nodes.study.tone)),
+            ]),
+            h.text(
+              [
+                h.Class('svg-node-title'),
+                h.X('773'),
+                h.Y('39'),
+                h.Fill('#EFF3F5'),
+                h.FontSize('12.5'),
+              ],
+              ['scienceWorkflow · 0 edits'],
+            ),
+            h.text(
+              [
+                h.Class('svg-node-sub'),
+                h.X('762'),
+                h.Y('59'),
+                h.Fill('#8C9AA6'),
+                h.FontSize('10.5'),
+              ],
+              [
+                `SB-0001 · ${graph.engine === 'alchemy' ? 'Native Alchemy' : 'Manual Effect'} · ${graph.adapter === 'generated-distilled-sdk' ? 'Distilled SDK' : 'Fallback'}`,
+              ],
+            ),
+          ],
+        ),
+      ],
+    ),
+  ])
 }
 
 export const apparatusGraphView = (model: Model, h: H) => {
@@ -395,6 +624,7 @@ export const apparatusGraphView = (model: Model, h: H) => {
     onSome: id => id,
   })
   const selectedNode = graph.nodes[selectedId]
+  const maybeOutputs = Option.flatMap(model.maybeSnapshot, snapshot => snapshot.maybeOutputs)
   const nodeIds: ReadonlyArray<GraphNodeId> = [
     'study',
     'binding',
@@ -404,117 +634,139 @@ export const apparatusGraphView = (model: Model, h: H) => {
     'archive2',
   ]
 
-  return h.div([h.Class('graph-card')], [
+  return h.div([h.Class('graph-panel')], [
     h.div([h.Class('graph-header')], [
       h.div([], [
-        h.p([h.Class('badge engine')], [
-          graph.engine === 'alchemy'
-            ? '▰ LIVE RESOURCE GRAPH / NATIVE ALCHEMY'
-            : '▰ LIVE RESOURCE GRAPH / MANUAL EFFECT',
-        ]),
-        h.h3([], ['Apparatus & dependency topology']),
+        h.h3([], ['Interactive apparatus topology']),
+        h.p([h.Class('muted')], [graph.summary]),
       ]),
-      h.p([h.Class('graph-summary')], [graph.summary]),
+      h.span([h.Class('status-tag')], [
+        graph.engine === 'alchemy' ? 'Native Alchemy graph' : 'Manual Effect graph',
+      ]),
     ]),
-    h.svg(
-      [
-        h.Class('apparatus-svg'),
-        h.ViewBox('0 0 720 284'),
-        h.Role('img'),
-        h.AriaLabel(
-          `Apparatus dependency graph for ${graph.profile} using ${graph.engine} and ${graph.adapter}. ${graph.summary}`,
-        ),
-      ],
-      [
-        // Edges: Resources -> Services -> scienceWorkflow (non-overlapping orthogonal routing)
-        h.line([
-          h.X1('198'),
-          h.Y1('57'),
-          h.X2('256'),
-          h.Y2('57'),
-          h.Stroke(strokeForTone(graph.nodes.binding.tone)),
-          h.StrokeWidth('1.6'),
-        ]),
-        h.path([
-          h.D('M 446 57 L 474 57 L 474 116 L 504 116'),
-          h.Fill('none'),
-          h.Stroke(strokeForTone(graph.nodes.camera.tone)),
-          h.StrokeWidth('1.6'),
-        ]),
-        h.line([
-          h.X1('446'),
-          h.Y1('135'),
-          h.X2('504'),
-          h.Y2('138'),
-          h.Stroke(strokeForTone(graph.nodes.lease.tone)),
-          h.StrokeWidth('1.4'),
-          ...(graph.hasLeaseGate ? [] : [h.StrokeDasharray('4 4')]),
-        ]),
-        h.path([
-          h.D('M 198 147 L 226 147 L 226 194 L 474 194 L 474 160 L 504 160'),
-          h.Fill('none'),
-          h.Stroke(strokeForTone(graph.nodes.archive1.tone)),
-          h.StrokeWidth('1.6'),
-        ]),
-        h.path([
-          h.D('M 198 231 L 484 231 L 484 176 L 504 176'),
-          h.Fill('none'),
-          h.Stroke(strokeForTone(graph.nodes.archive2.tone)),
-          h.StrokeWidth(graph.hasMirror ? '1.6' : '1'),
-          ...(graph.hasMirror ? [] : [h.StrokeDasharray('3 4')]),
-        ]),
-        // Column headers
-        h.text([h.X('16'), h.Y('14'), h.Fill('#81949c'), h.FontSize('9.5')], ['RESOURCES & OUTPUTS']),
-        h.text([h.X('256'), h.Y('14'), h.Fill('#81949c'), h.FontSize('9.5')], ['RUNTIME SERVICES & GATES']),
-        h.text([h.X('504'), h.Y('14'), h.Fill('#81949c'), h.FontSize('9.5')], ['INVARIANT WORKFLOW']),
-        // Nodes
-        renderSvgNode(graph.nodes.binding, 16, 24, 182, 66, selectedId === 'binding', false, h),
-        renderSvgNode(graph.nodes.archive1, 16, 114, 182, 66, selectedId === 'archive1', false, h),
-        renderSvgNode(
-          graph.nodes.archive2,
-          16,
-          198,
-          182,
-          66,
-          selectedId === 'archive2',
-          !graph.hasMirror,
-          h,
-        ),
-        renderSvgNode(graph.nodes.camera, 256, 24, 190, 66, selectedId === 'camera', false, h),
-        renderSvgNode(
-          graph.nodes.lease,
-          256,
-          104,
-          190,
-          66,
-          selectedId === 'lease',
-          !graph.hasLeaseGate,
-          h,
-        ),
-        renderSvgNode(graph.nodes.study, 504, 94, 200, 96, selectedId === 'study', false, h),
-      ],
-    ),
-    h.div([h.Class('graph-node-tabs'), h.Role('group'), h.AriaLabel('Inspect graph nodes')], [
-      ...Array.map(nodeIds, id =>
-        h.keyed('button')(
-          id,
-          [
-            h.Type('button'),
-            h.Class(`node-pill ${selectedId === id ? 'selected' : ''}`),
-            h.AriaPressed(selectedId === id ? 'true' : 'false'),
-            h.OnClick(Message.SelectedGraphNode({ node: id })),
-          ],
-          [graph.nodes[id].title],
-        ),
+    h.div([h.Class('graph-layout')], [
+      h.svg(
+        [
+          h.Class('apparatus-svg'),
+          h.ViewBox('0 0 740 278'),
+          h.Role('img'),
+          h.AriaLabel(
+            `Apparatus dependency graph for ${graph.profile} using ${graph.engine} and ${graph.adapter}. ${graph.summary}`,
+          ),
+        ],
+        [
+          h.line([
+            h.X1('202'),
+            h.Y1('59'),
+            h.X2('262'),
+            h.Y2('59'),
+            h.Stroke(strokeForTone(graph.nodes.binding.tone)),
+            h.StrokeWidth('1.5'),
+          ]),
+          h.path([
+            h.D('M 456 59 L 486 59 L 486 118 L 516 118'),
+            h.Fill('none'),
+            h.Stroke(strokeForTone(graph.nodes.camera.tone)),
+            h.StrokeWidth('1.5'),
+          ]),
+          h.line([
+            h.X1('456'),
+            h.Y1('137'),
+            h.X2('516'),
+            h.Y2('140'),
+            h.Stroke(strokeForTone(graph.nodes.lease.tone)),
+            h.StrokeWidth('1.3'),
+            ...(graph.hasLeaseGate ? [] : [h.StrokeDasharray('4 4')]),
+          ]),
+          h.path([
+            h.D('M 202 147 L 232 147 L 232 194 L 486 194 L 486 160 L 516 160'),
+            h.Fill('none'),
+            h.Stroke(strokeForTone(graph.nodes.archive1.tone)),
+            h.StrokeWidth('1.5'),
+          ]),
+          h.path([
+            h.D('M 202 231 L 496 231 L 496 176 L 516 176'),
+            h.Fill('none'),
+            h.Stroke(strokeForTone(graph.nodes.archive2.tone)),
+            h.StrokeWidth(graph.hasMirror ? '1.5' : '1'),
+            ...(graph.hasMirror ? [] : [h.StrokeDasharray('3 4')]),
+          ]),
+          h.text(
+            [h.Class('svg-col-head'), h.X('16'), h.Y('15'), h.Fill('#8C9AA6'), h.FontSize('10')],
+            ['Resources & outputs'],
+          ),
+          h.text(
+            [h.Class('svg-col-head'), h.X('262'), h.Y('15'), h.Fill('#8C9AA6'), h.FontSize('10')],
+            ['Runtime services & gates'],
+          ),
+          h.text(
+            [h.Class('svg-col-head'), h.X('516'), h.Y('15'), h.Fill('#8C9AA6'), h.FontSize('10')],
+            ['Invariant workflow'],
+          ),
+          renderSvgNode(graph.nodes.binding, 16, 26, 186, 66, selectedId === 'binding', false, h),
+          renderSvgNode(graph.nodes.archive1, 16, 114, 186, 66, selectedId === 'archive1', false, h),
+          renderSvgNode(
+            graph.nodes.archive2,
+            16,
+            198,
+            186,
+            66,
+            selectedId === 'archive2',
+            !graph.hasMirror,
+            h,
+          ),
+          renderSvgNode(graph.nodes.camera, 262, 26, 194, 66, selectedId === 'camera', false, h),
+          renderSvgNode(
+            graph.nodes.lease,
+            262,
+            104,
+            194,
+            66,
+            selectedId === 'lease',
+            !graph.hasLeaseGate,
+            h,
+          ),
+          renderSvgNode(graph.nodes.study, 516, 94, 208, 96, selectedId === 'study', false, h),
+        ],
       ),
-    ]),
-    h.div([h.Class('graph-inspector')], [
-      h.div([h.Class('graph-inspector-head')], [
-        h.strong([], [selectedNode.title]),
-        h.span([h.Class(`node-status tone-${selectedNode.tone}`)], [selectedNode.statusLabel]),
+      h.div([h.Class('graph-inspector-col')], [
+        h.div([h.Class('graph-node-tabs'), h.Role('group'), h.AriaLabel('Inspect graph nodes')], [
+          ...Array.map(nodeIds, id =>
+            h.keyed('button')(
+              id,
+              [
+                h.Type('button'),
+                h.Class(`node-pill ${selectedId === id ? 'selected' : ''}`),
+                h.AriaPressed(selectedId === id ? 'true' : 'false'),
+                h.OnClick(Message.SelectedGraphNode({ node: id })),
+              ],
+              [graph.nodes[id].title],
+            ),
+          ),
+        ]),
+        h.div([h.Class('graph-inspector')], [
+          h.div([h.Class('graph-inspector-head')], [
+            h.strong([], [selectedNode.title]),
+            h.span([h.Class(`node-status tone-${selectedNode.tone}`)], [selectedNode.statusLabel]),
+          ]),
+          h.p([h.Class('muted')], [selectedNode.detail]),
+          h.p([h.Class('provenance-line')], [`Provenance: ${selectedNode.provenance}`]),
+          Option.match(maybeOutputs, {
+            onNone: () => h.empty,
+            onSome: outputs =>
+              h.dl([h.Class('inspector-outputs')], [
+                h.dt([], ['Resolved binding']),
+                h.dd([], [outputs.binding || 'released']),
+                h.dt([], ['Archive paths']),
+                h.dd([], [outputs.archives.join(', ') || 'none']),
+                h.dt([], ['Engine / drift']),
+                h.dd([], [
+                  `${outputs.engine} · ${graph.driftDetected ? 'drift/miswire active' : outputs.released ? 'released' : 'nominal'}`,
+                ]),
+              ]),
+          }),
+        ]),
       ]),
-      h.p([h.Class('muted')], [selectedNode.detail]),
-      h.p([h.Class('provenance-line')], [`Provenance: ${selectedNode.provenance}`]),
     ]),
   ])
 }

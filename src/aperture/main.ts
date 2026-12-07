@@ -1,4 +1,10 @@
-export { apparatusStateOf, type ApparatusNodeState, type ApparatusState } from './graph'
+export {
+  apparatusCompactStripView,
+  apparatusGraphView,
+  apparatusStateOf,
+  type ApparatusNodeState,
+  type ApparatusState,
+} from './graph'
 export { Message } from './message'
 export {
   Action,
@@ -16,6 +22,7 @@ export {
   SdkAdapter,
   Snapshot,
   StackOutputs,
+  ViewMode,
   WireResponse,
   computeSyntheticPreview,
   initialModel,
