@@ -34,3 +34,11 @@ The root source did not specify a project-wide license. Required third-party not
 Independent selected-tree installs, typecheck, all exported tests and production build passed on Node 26.14.0. FRAME: seven tests. APERTURE: eighteen tests plus lint. No fresh hardware or OmniSim acquisition is claimed. Publication contains selected files and fresh history only; no project-wide open-source license is granted. Third-party notices retain their original terms.
 
 Dependency audit at migration: happy-dom high; oxfmt/tinypool critical (development dependencies). Versions retained for reproducibility; do not process untrusted HTML or worker options with this tooling.
+
+## Independent review of the published baseline and nested-hosting candidate
+
+Reviewed published revision `e66253f97a340f43e58ba1454cf8f54935a6e55c` from a fresh selected-tree export. On Node 24.16.0 and npm 11.11.1, the root locked install, typecheck, 6 UI and 12 backend tests, lint and production build passed. The separately locked SDK replay generated all 264 operations twice at the recorded hash and exercised both HTTP-200 fixture outcomes. The earlier six-operation artifacts regenerated with their recorded hashes. The audit verified 26 immutable historical files and both HQ-format evidence examples.
+
+The baseline produced relative HTML assets, while its rendered wordmark requested the root SVG and live buttons targeted the containing site's API path. The candidate resolves the wordmark relative to the exhibit and gates live requests to the root of the documented local Vite origin. Three command tests cover public and loopback nested hosts and the local API path. Typecheck, 9 UI and 12 backend tests, lint, build and publication audit passed. Static artifact inspection resolved the icon, bundle and stylesheet under `/playgrounds/aperture/`. Raw transcripts from optional future simulator runs go under ignored `.aperture-runtime/`. The publication audit skips checkout metadata and continues to flag nested history or symlinks.
+
+Artifact entry is `dist/index.html` from `npm run build`. Publish the bytes under the slash-terminated `/playgrounds/aperture/` path. The previous browser screenshots and live PARALLAX receipt retain their original provenance. Independent browser acceptance and a fresh live simulator acquisition were outside this review. No push or deployment occurred.

@@ -21,6 +21,16 @@ Open http://127.0.0.1:4320/. The UI and browser simulation work without the back
 
 `npm run test:browser` starts and stops its own strict-port production preview, checks the desktop/mobile UI and writes screenshots. It requires installed Google Chrome (or `BROWSER_CHANNEL=chromium` after `npx playwright install chromium`). Stop other previews first. `python3 scripts/audit-publication.py` verifies the selected publication tree and immutable evidence hashes.
 
+For static hosting, run `npm run build` and serve the contents of `dist/` at
+`/playgrounds/aperture/` with `index.html` as the directory entry. Use the trailing
+slash. Select **Simulate a resource plan** and check the trace for “create storage”
+and “attach binding.” Select **Institutional bench** to inspect the lease controls.
+**Preview plan** explains that live actions require the local workbench. The hosted
+exhibit sends no API requests. The HQ-format example is
+[evidence/v1/aperture.fixture.json](evidence/v1/aperture.fixture.json), an illustrative
+denial. The separately labelled historical receipt and SDK fixture are linked in
+[specimen.json](specimen.json).
+
 For actual local simulator observations, on **macOS ARM64**, use three terminals from this directory:
 
 ```sh
@@ -50,7 +60,7 @@ The same scientific intent can require different apparatus and authority. Scalin
 
 ## Compare and reproduce
 
-With the owned simulator/API running, `npm run verify:live` exercises capability refusal, missing/stale plan, create/no-op/drift, explicit capture, mirror consistency and uncertain-outcome interlock. It changes test-owned runtime state and writes a new `evidence/aperture/live.json`; use an isolated checkout, not a shared instrument session.
+With the owned simulator/API running, `npm run verify:live` exercises capability refusal, missing/stale plan, create/no-op/drift, explicit capture, mirror consistency and uncertain-outcome interlock. It changes test-owned runtime state and writes a new `.aperture-runtime/live-verification.json`; use an isolated checkout, not a shared instrument session.
 
 ```sh
 npm run cli -- release personal-backup

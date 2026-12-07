@@ -6,7 +6,18 @@ import re
 
 root = Path(__file__).resolve().parent.parent
 ignored = {"node_modules", "dist", ".aperture-scratch", ".aperture-runtime"}
-files = sorted(p for p in root.rglob("*") if p.is_file() and not ignored.intersection(p.relative_to(root).parts))
+def publication_files(directory):
+    for path in directory.iterdir():
+        if path == root / ".git" and not path.is_symlink():
+            continue
+        if path.name in ignored:
+            continue
+        if path.is_symlink() or path.is_file():
+            yield path
+        elif path.is_dir():
+            yield from publication_files(path)
+
+files = sorted(publication_files(root))
 patterns = {
     "local-account-path": r"/(?:Users|home)/[A-Za-z0-9_-]+/",
     "private-key": r"-----BEGIN (?:RSA |OPENSSH |EC )?PRIVATE KEY-----",
@@ -19,6 +30,7 @@ for path in files:
     relative = str(path.relative_to(root))
     if path.is_symlink() or ".git" in path.relative_to(root).parts:
         findings.append({"file": relative, "rule": "symlink-or-history"})
+        continue
     if path.suffix == ".png" or path.name == "audit-publication.py":
         continue
     text = path.read_text()

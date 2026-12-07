@@ -10,7 +10,9 @@
   "build": {
     "command": "npm run build",
     "artifact": "dist/",
-    "entry": "index.html"
+    "entry": "index.html",
+    "mountPath": "/playgrounds/aperture/",
+    "mode": "static simulation; live actions are available through the standalone loopback workbench"
   },
   "preview": {
     "command": "npm run preview",

@@ -60,6 +60,12 @@ export const Request = Command.define('Request', {
   args: { requestId: Schema.Number, action: Action, profile: Profile },
   messages: [Message.SucceededRequest, Message.FailedRequest],
   execute: args => Effect.gen(function* () {
+    const { origin, pathname } = location
+    const localWorkbench = (origin === 'http://127.0.0.1:4320' || origin === 'http://localhost:4320')
+      && (pathname === '/' || pathname === '/index.html')
+    if (!localWorkbench) {
+      return yield* Effect.fail(new Error('This is the static APERTURE exhibit. Open the local workbench to use the simulator.'))
+    }
     const holder = yield* Effect.sync(() => {
       const existing = sessionStorage.getItem('aperture-holder')
       if (existing) { return existing }
@@ -181,7 +187,7 @@ export const view = (model: Model, h: H): Document => ({
   body: h.main([h.Class('aperture')], [
     h.div([h.Class('page')], [
       h.header([h.Class('masthead')], [
-        h.div([h.Class('wordmark')], [h.img([h.Class('mark'), h.Src('/aperture.svg'), h.Alt('')]), ' APERTURE']),
+        h.div([h.Class('wordmark')], [h.img([h.Class('mark'), h.Src('./aperture.svg'), h.Alt('')]), ' APERTURE']),
         h.p([h.Class('edition')], ['Infrastructure for discovery']),
       ]),
       h.section([h.Class('intro')], [

@@ -1,7 +1,7 @@
 import { Effect, Option, Schema } from 'effect'
 import { Command, given, message, model, story } from 'foldkit/story'
-import { describe, expect, test } from 'vitest'
-import { Message, WireResponse, initialModel, snapshotOf, update } from './main'
+import { afterEach, describe, expect, test, vi } from 'vitest'
+import { Message, Request, WireResponse, initialModel, snapshotOf, update } from './main'
 
 const snapshot = snapshotOf({ mode: 'actual local Alchemy', status: 'planned', events: [], resources: [{ id: 'archive', action: 'create' }] })
 
@@ -55,5 +55,41 @@ describe('APERTURE request lifecycle', () => {
       mode: 'local', status: 'captured', events: [], resources: [], observation: { runId: 'invalid' },
     })))
     expect(result._tag).toBe('Failure')
+  })
+})
+
+describe('APERTURE backend boundary', () => {
+  afterEach(() => vi.unstubAllGlobals())
+
+  test.each([
+    'https://lab.example/playgrounds/aperture/',
+    'http://127.0.0.1:4320/playgrounds/aperture/',
+  ])('keeps the static exhibit offline at %s', async url => {
+    const fetch = vi.fn()
+    const getItem = vi.fn()
+    vi.stubGlobal('location', new URL(url))
+    vi.stubGlobal('fetch', fetch)
+    vi.stubGlobal('sessionStorage', { getItem })
+
+    const result = await Effect.runPromise(Request({ requestId: 1, action: 'observe', profile: 'institution' }).effect)
+
+    expect(result).toEqual(Message.FailedRequest({
+      requestId: 1,
+      detail: 'This is the static APERTURE exhibit. Open the local workbench to use the simulator.',
+    }))
+    expect(getItem).not.toHaveBeenCalled()
+    expect(fetch).not.toHaveBeenCalled()
+  })
+
+  test('uses the same-origin API from the standalone workbench', async () => {
+    const fetch = vi.fn(async () => Response.json({ mode: 'local', status: 'Ready', events: [], resources: [] }))
+    vi.stubGlobal('location', new URL('http://127.0.0.1:4320/'))
+    vi.stubGlobal('fetch', fetch)
+    vi.stubGlobal('sessionStorage', { getItem: () => 'fixture-holder' })
+
+    const result = await Effect.runPromise(Request({ requestId: 1, action: 'state', profile: 'personal' }).effect)
+
+    expect(result._tag).toBe('SucceededRequest')
+    expect(fetch).toHaveBeenCalledWith('/api/aperture/state', { signal: expect.any(AbortSignal) })
   })
 })
