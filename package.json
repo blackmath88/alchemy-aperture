@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "api": "ALCHEMY_TELEMETRY_DISABLED=1 DO_NOT_TRACK=1 node experiments/aperture/server.ts",
+    "api:loopback": "APERTURE_LOOPBACK_SIM=1 ALCHEMY_TELEMETRY_DISABLED=1 DO_NOT_TRACK=1 node experiments/aperture/server.ts",
     "build": "vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",

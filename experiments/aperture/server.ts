@@ -15,12 +15,28 @@ import {
   listRetainedArchives,
   preparePlainEffect,
   snapshot,
+  type RuntimeOptions,
 } from './infra.ts'
+import { startLoopbackAlpacaServer, type LoopbackAlpacaHandle } from './loopback-alpaca-server.ts'
 import { observe } from './workflow.ts'
 import { syntheticAnalysis } from './science.ts'
 import { leases, type LeaseStatusSummary } from './lease.ts'
 
 const { uiPort, apiPort, simPort } = getPorts()
+const useLoopbackSim = process.env.APERTURE_LOOPBACK_SIM === '1'
+let loopbackSim: LoopbackAlpacaHandle | undefined
+const runtimeOptions = (): RuntimeOptions | undefined =>
+  loopbackSim
+    ? {
+        inventory: {
+          endpoint: loopbackSim.endpoint,
+          expectedUniqueIds: loopbackSim.uniqueIds,
+          verifyLocalXml: false,
+        },
+      }
+    : undefined
+const simSourceLabel = () =>
+  loopbackSim ? 'loopback Alpaca v1 test server (not official OmniSim)' : 'official OmniSim'
 
 const events: Array<Event> = []
 const emit = (event: Event) => {
@@ -145,14 +161,14 @@ const action = (input: typeof Action.Type) =>
     }
 
     if (input.action === 'release') {
-      const result = yield* composeWithOutputs(input.profile, true, emit, true)
+      const result = yield* composeWithOutputs(input.profile, true, emit, true, undefined, runtimeOptions())
       preview = undefined
       const retained = yield* listRetainedArchives(input.profile)
       state = {
         ...state,
         engine: 'alchemy',
         adapter,
-        mode: `actual local Alchemy release / ${input.profile}`,
+        mode: `actual local Alchemy release (${simSourceLabel()}) / ${input.profile}`,
         status: `Released managed binding and markers; ${retained.length} observation archive(s) retained`,
         resources: result.resources,
         ...(result.outputs ? { outputs: result.outputs } : {}),
@@ -163,8 +179,9 @@ const action = (input: typeof Action.Type) =>
     }
 
     if (input.action === 'compare') {
-      const alchemyPlan = yield* composeWithOutputs(input.profile, false, emit, false)
-      const manual = yield* preparePlainEffect(input.profile, emit)
+      const opts = runtimeOptions()
+      const alchemyPlan = yield* composeWithOutputs(input.profile, false, emit, false, undefined, opts)
+      const manual = yield* preparePlainEffect(input.profile, emit, opts)
       const retained = yield* listRetainedArchives(input.profile)
       const comparison: ComparisonSummary = {
         profile: input.profile,
@@ -180,7 +197,7 @@ const action = (input: typeof Action.Type) =>
         ...state,
         engine,
         adapter,
-        mode: `side-by-side comparison (Alchemy vs Manual Effect) / ${input.profile}`,
+        mode: `side-by-side comparison (Alchemy vs Manual Effect; ${simSourceLabel()}) / ${input.profile}`,
         status: 'Comparison ready: 0 scienceWorkflow changes between Alchemy and Manual Effect',
         resources: alchemyPlan.resources,
         outputs: manual.outputs,
@@ -191,6 +208,7 @@ const action = (input: typeof Action.Type) =>
     }
 
     if (input.action === 'plan') {
+      const opts = runtimeOptions()
       if (engine === 'manual-effect') {
         const expectedCount = input.profile === 'personal-backup' ? 3 : 2
         const resources = [
@@ -198,7 +216,7 @@ const action = (input: typeof Action.Type) =>
           { id: 'Archive1', action: 'manual-write' },
           ...(expectedCount === 3 ? [{ id: 'Archive2', action: 'manual-write' }] : []),
         ]
-        preview = { profile: input.profile, snapshot: yield* snapshot(input.profile) }
+        preview = { profile: input.profile, snapshot: yield* snapshot(input.profile, undefined, opts) }
         emit({
           kind: 'manual-effect',
           detail: `Manual Effect baseline preview (${resources.length} imperative file writes; no persisted plan graph).`,
@@ -207,20 +225,20 @@ const action = (input: typeof Action.Type) =>
           ...state,
           engine,
           adapter,
-          mode: `manual Effect baseline + ${adapter} / ${input.profile}`,
+          mode: `manual Effect baseline + ${adapter} (${simSourceLabel()}) / ${input.profile}`,
           status: 'Manual Effect preview ready (imperative writes; no persisted Alchemy state)',
           resources,
         }
         return
       }
-      const planned = yield* composeWithOutputs(input.profile, false, emit)
-      preview = { profile: input.profile, snapshot: yield* snapshot(input.profile) }
+      const planned = yield* composeWithOutputs(input.profile, false, emit, false, undefined, opts)
+      preview = { profile: input.profile, snapshot: yield* snapshot(input.profile, undefined, opts) }
       const hasDrift = planned.resources.some(r => r.action === 'update')
       state = {
         ...state,
         engine,
         adapter,
-        mode: `actual local Alchemy + ${adapter} / ${input.profile}`,
+        mode: `actual local Alchemy + ${adapter} (${simSourceLabel()}) / ${input.profile}`,
         status: hasDrift
           ? 'Plan detected drift (update required); no observation taken'
           : 'Plan ready; no observation taken',
@@ -231,15 +249,16 @@ const action = (input: typeof Action.Type) =>
     }
 
     if (input.action === 'apply') {
+      const opts = runtimeOptions()
       if (
         !preview ||
         preview.profile !== input.profile ||
-        preview.snapshot !== (yield* snapshot(input.profile))
+        preview.snapshot !== (yield* snapshot(input.profile, undefined, opts))
       ) {
         throw new Error('Missing or stale plan. Plan again before apply.')
       }
       if (engine === 'manual-effect') {
-        const prepared = yield* preparePlainEffect(input.profile, emit)
+        const prepared = yield* preparePlainEffect(input.profile, emit, opts)
         preview = undefined
         const retained = yield* listRetainedArchives(input.profile)
         state = {
@@ -253,7 +272,14 @@ const action = (input: typeof Action.Type) =>
         }
         return
       }
-      const applied = yield* composeWithOutputs(input.profile, true, emit, false, preview.snapshot)
+      const applied = yield* composeWithOutputs(
+        input.profile,
+        true,
+        emit,
+        false,
+        preview.snapshot,
+        opts,
+      )
       preview = undefined
       const retained = yield* listRetainedArchives(input.profile)
       state = {
@@ -269,7 +295,10 @@ const action = (input: typeof Action.Type) =>
       return
     }
 
-    const observation = yield* observe(input.profile, emit, claim, { adapter })
+    const observation = yield* observe(input.profile, emit, claim, {
+      adapter,
+      ...runtimeOptions(),
+    })
     const retained = yield* listRetainedArchives(input.profile)
     state = {
       ...state,
@@ -366,8 +395,22 @@ const server = createServer(async (req, res) => {
   }
 })
 
+if (useLoopbackSim) {
+  loopbackSim = await startLoopbackAlpacaServer({ port: simPort })
+  state = {
+    ...state,
+    mode: `actual local Alchemy + Distilled Alpaca SDK (${simSourceLabel()})`,
+  }
+  const stopLoopback = () => {
+    void loopbackSim?.close()
+    server.close()
+  }
+  process.once('SIGINT', stopLoopback)
+  process.once('SIGTERM', stopLoopback)
+}
+
 server.listen(apiPort, '127.0.0.1', () =>
   console.log(
-    `APERTURE API http://127.0.0.1:${apiPort} (loopback only; UI port ${uiPort}, simulator port ${simPort})`,
+    `APERTURE API http://127.0.0.1:${apiPort} (loopback only; UI port ${uiPort}, simulator ${simSourceLabel()} on ${simPort})`,
   ),
 )
