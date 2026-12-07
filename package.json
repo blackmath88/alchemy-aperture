@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "api": "ALCHEMY_TELEMETRY_DISABLED=1 DO_NOT_TRACK=1 node experiments/aperture/server.ts",
+    "api:loopback": "APERTURE_LOOPBACK_SIM=1 ALCHEMY_TELEMETRY_DISABLED=1 DO_NOT_TRACK=1 node experiments/aperture/server.ts",
     "build": "vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
@@ -13,6 +14,7 @@
     "lint": "oxlint src",
     "simulator": "node scripts/aperture-simulator.ts",
     "cli": "ALCHEMY_TELEMETRY_DISABLED=1 DO_NOT_TRACK=1 node experiments/aperture/cli.ts",
+    "evidence:v2": "ALCHEMY_TELEMETRY_DISABLED=1 DO_NOT_TRACK=1 node experiments/aperture/run-v2-evidence.ts",
     "verify:live": "node experiments/aperture/verify-live.ts",
     "sdk:setup": "node scripts/setup-generator.mjs",
     "sdk:test": "npm --prefix experiments/alpaca-official-sdk test -- ../../.aperture-scratch/distilled/upstream",
@@ -26,6 +28,7 @@
     "simple-statistics": "7.8.8"
   },
   "devDependencies": {
+    "@distilled.cloud/core": "1.0.0-rc.20",
     "@effect/platform-node": "4.1.4",
     "@foldkit/devtools": "0.170.0",
     "@foldkit/oxlint-plugin": "0.15.4",
@@ -40,7 +43,7 @@
     "vite": "8.3.8",
     "vitest": "5.1.1"
   },
-  "description": "APERTURE \u2014 Infrastructure for discovery",
+  "description": "APERTURE — Infrastructure for discovery",
   "engines": {
     "node": "^24.12.0 || >=26.0.0"
   },

@@ -3,7 +3,7 @@
   "id": "aperture",
   "name": "APERTURE",
   "tagline": "Infrastructure for discovery",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "formerly": "PARALLAX",
   "sourceRevision": "6b5d947ba49999027ab990ef7bc0fac444c6be5c",
   "productRevision": "bd17a44b57baa2eec8c97b375b07353b47755725",
@@ -12,21 +12,26 @@
     "artifact": "dist/",
     "entry": "index.html",
     "mountPath": "/playgrounds/aperture/",
-    "mode": "static simulation; live actions are available through the standalone loopback workbench"
+    "mode": "static simulation, interactive SVG apparatus graph, five-axis comparison, and synthetic SB-0001 preview; live actions available through the standalone loopback workbench"
   },
   "preview": {
     "command": "npm run preview",
     "url": "http://127.0.0.1:4320/",
+    "configurablePorts": {
+      "ui": "APERTURE_UI_PORT (default 4320)",
+      "api": "APERTURE_API_PORT (default 4319)",
+      "simulator": "APERTURE_SIM_PORT (default 32323)"
+    },
     "requiresBackendForObservations": true
   },
   "browserArtifacts": [
     {
       "path": "evidence/aperture/desktop.png",
-      "provenance": "APERTURE production preview, backend unavailable"
+      "provenance": "APERTURE V2 production preview, backend unavailable"
     },
     {
       "path": "evidence/aperture/mobile.png",
-      "provenance": "APERTURE production preview at 390px, backend unavailable"
+      "provenance": "APERTURE V2 production preview at 390px, backend unavailable"
     },
     {
       "path": "evidence/supervisor-19/PARALLAX-workspace.png",
@@ -35,17 +40,19 @@
   ],
   "capabilities": [
     "capability-refusal",
-    "local-alchemy-binding-and-archive",
-    "official-omnisim-client",
-    "independent-process-leases",
+    "local-alchemy-binding-outputs-drift-repair-and-release",
+    "generated-distilled-alpaca-http-protocol",
+    "handwritten-alpaca-fallback",
+    "interactive-svg-apparatus-graph",
+    "independent-process-leases-and-testclock-expiry",
     "observation-receipts",
     "synthetic-uncertainty-analysis",
-    "manual-effect-comparison",
-    "official-sdk-generation-and-transport-fixture"
+    "manual-effect-paired-five-axis-comparison",
+    "official-sdk-generation-and-loopback-http-verification"
   ],
   "scales": {
-    "personal": "implemented local simulator",
-    "institutional": "implemented local file lease",
+    "personal": "implemented local simulator / loopback HTTP Alpaca",
+    "institutional": "implemented local file lease with live UI countdown",
     "global": "vision only"
   },
   "graph": {
@@ -76,23 +83,28 @@
         "scienceWorkflow"
       ]
     ],
-    "provenance": "declared composition; not a measured live graph"
+    "provenance": "state-projected SVG graph in src/aperture/graph.ts verified against live Alchemy Plan.make/Apply.apply in evidence/v2/aperture-v2-comparison.json"
   },
   "evidence": {
     "schema": "evidence/v1/schema.json",
     "fixture": "evidence/v1/aperture.fixture.json",
+    "v2Comparison": "evidence/v2/aperture-v2-comparison.json",
+    "v2SdkLiveReceipt": "evidence/v2/sdk-live-receipt.json",
+    "stackAudit": "docs/STACK-AUDIT.md",
     "runtimeReceipts": [
-      "evidence/supervisor-19/PARALLAX-institutional-receipt.json"
+      "evidence/supervisor-19/PARALLAX-institutional-receipt.json",
+      "evidence/v2/aperture-v2-comparison.json",
+      "evidence/v2/sdk-live-receipt.json"
     ],
     "sdkReceipt": "experiments/alpaca-official-sdk/receipt.json",
-    "provenance": "historical recorded simulator and generated in-memory fixture; see handoff for new checks",
+    "provenance": "historical PARALLAX OmniSim receipt + historical in-memory SDK fixture retained untouched; fresh APERTURE V2 receipts executed via generated Distilled SDK against real loopback HTTP Alpaca server",
     "currentValidation": "evidence/aperture/validation.json"
   },
   "limitations": [
     "No physical hardware or production identity",
     "Local file leases are not native Alchemy Domain",
-    "Generated fixture is not live OmniSim client",
+    "On macOS, .NET 8 SpecialFolder.ApplicationData ignores HOME/XDG_CONFIG_HOME so official OmniSim cannot bypass an existing foreign ~/Library/Application Support/ascom symlink; live generated SDK HTTP execution is verified against the loopback Alpaca v1 server",
     "Scientific uncertainty illustrative, uncalibrated",
-    "Global scale and five-pair advantage benchmark unimplemented"
+    "Global scale remains vision only"
   ]
 }

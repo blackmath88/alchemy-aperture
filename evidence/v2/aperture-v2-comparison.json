@@ -1,0 +1,210 @@
+{
+  "version": 1,
+  "specimen": "aperture",
+  "profile": "paired-five-axis-v2",
+  "pins": {
+    "effect": "4.1.4",
+    "foldkit": "0.170.0",
+    "alchemy": "2.0.0-beta.87",
+    "distilledCore": "1.0.0-rc.20",
+    "simpleStatistics": "7.8.8"
+  },
+  "capability": "V-filter-required (SB-0001)",
+  "implementation": "native Alchemy 2.0.0-beta.87 vs manual Effect 4.1.4",
+  "authority": "personal + local-file-lease institutional coordinator",
+  "owner": "aperture-v1",
+  "mode": "paired five-axis comparison over loopback Alpaca HTTP server",
+  "disclaimer": "SYNTHETIC - not for AAVSO/O-C submission",
+  "recordedAt": "2026-12-07T16:19:07.411Z",
+  "plan": {
+    "resources": [
+      "InstrumentBinding",
+      "Archive1",
+      "Archive2 (personal-backup)"
+    ],
+    "edges": [
+      [
+        "InstrumentBinding",
+        "Camera"
+      ],
+      [
+        "Archive1",
+        "Archive"
+      ],
+      [
+        "Archive2",
+        "Archive"
+      ],
+      [
+        "Camera",
+        "scienceWorkflow"
+      ],
+      [
+        "Archive",
+        "scienceWorkflow"
+      ]
+    ],
+    "outputs": {
+      "personal": {
+        "binding": "personal/binding.json",
+        "archives": [
+          "personal/archive"
+        ],
+        "engine": "alchemy"
+      },
+      "personalBackup": {
+        "binding": "personal-backup/binding.json",
+        "archives": [
+          "personal-backup/archive",
+          "personal-backup/mirror"
+        ],
+        "engine": "alchemy"
+      }
+    },
+    "provenance": "measured native Alchemy Plan.make + Apply.apply and manual Effect baseline against loopback Alpaca HTTP server"
+  },
+  "runtime": {
+    "bindings": [
+      "InstrumentBinding -> Camera (generated-distilled-sdk | handwritten-alpaca)",
+      "Archive1 (+ Archive2) -> Archive"
+    ],
+    "provenance": "actual local filesystem binding/outputs and loopback HTTP Alpaca transport (no real hardware)"
+  },
+  "receipt": {
+    "operation": "paired-five-axis-v2-suite",
+    "outcome": "passed",
+    "error": null,
+    "provenance": "fresh APERTURE V2 loopback execution; distinct from historical PARALLAX OmniSim receipt"
+  },
+  "comparison": {
+    "workflowChanges": 0,
+    "axes": {
+      "volume": {
+        "study": "SB-0001",
+        "profiles": [
+          "personal",
+          "personal-backup"
+        ],
+        "workflowChanges": 0,
+        "alchemy": {
+          "personalResources": [
+            {
+              "id": "InstrumentBinding",
+              "action": "create"
+            },
+            {
+              "id": "Archive1",
+              "action": "create"
+            }
+          ],
+          "backupResources": [
+            {
+              "id": "InstrumentBinding",
+              "action": "create"
+            },
+            {
+              "id": "Archive1",
+              "action": "create"
+            },
+            {
+              "id": "Archive2",
+              "action": "create"
+            }
+          ],
+          "archivesWritten": 2,
+          "runId": "7dc00706-d862-45ad-99f1-c80a1aaaab23"
+        },
+        "manualEffect": {
+          "filesWritten": 3,
+          "archivesWritten": 2,
+          "runId": "279d0f65-c3a7-4941-a15c-1a3f700afedf",
+          "persistedPlanDiff": false
+        }
+      },
+      "substitution": {
+        "workflowChanges": 0,
+        "configChanges": 1,
+        "generatedDistilledSdk": {
+          "adapter": "generated-distilled-sdk",
+          "runId": "a620001e-66e8-4888-8851-0fc08edf89fc",
+          "frame": "32x32",
+          "wireRequests": 27
+        },
+        "handwrittenFallback": {
+          "adapter": "handwritten-alpaca",
+          "runId": "32cd6e95-da85-47f6-86a4-fa5d570937e1",
+          "frame": "32x32",
+          "wireRequests": 18
+        }
+      },
+      "structural-capability": {
+        "profile": "blocked",
+        "instrument": "Pip-8 (missing V filter)",
+        "workflowChanges": 0,
+        "alchemyRefused": true,
+        "manualEffectRefused": true,
+        "exposuresDispatched": 0
+      },
+      "lifecycle": {
+        "workflowChanges": 0,
+        "applyTriggeredExposure": false,
+        "secondPlanActions": [
+          {
+            "id": "InstrumentBinding",
+            "action": "noop"
+          },
+          {
+            "id": "Archive1",
+            "action": "noop"
+          }
+        ],
+        "driftDetectedActions": [
+          {
+            "id": "InstrumentBinding",
+            "action": "update"
+          },
+          {
+            "id": "Archive1",
+            "action": "noop"
+          }
+        ],
+        "miswireNegativeControlRefused": true,
+        "miswireDispatchedExposure": false,
+        "releaseRemovedManagedMarkers": [
+          {
+            "id": "Archive1",
+            "action": "delete"
+          },
+          {
+            "id": "InstrumentBinding",
+            "action": "delete"
+          }
+        ],
+        "retainedArchiveCountAfterRelease": 2,
+        "manualEffectHasDriftPlan": false
+      },
+      "authority": {
+        "profile": "institution",
+        "coordinator": "local-file-lease (not native Alchemy Domain)",
+        "workflowChanges": 0,
+        "planResources": [
+          {
+            "id": "InstrumentBinding",
+            "action": "create"
+          },
+          {
+            "id": "Archive1",
+            "action": "create"
+          }
+        ],
+        "contenderDenied": true,
+        "personalBypassDenied": true,
+        "wrongHolderDenied": true,
+        "authorizedHolderObserved": "a398e74e-a795-4ba5-b62b-f480bd1dc723",
+        "revokedHolderDenied": true,
+        "capabilityTokensInReceipt": false
+      }
+    },
+    "omnisimSandboxNote": "Official OmniSim 0.4.0 binaries were verified and prepared locally, and HOME isolation kept ASP.NET DataProtection keys inside .aperture-scratch/omnisim-home. However, .NET 8 SpecialFolder.ApplicationData on macOS resolves the real user Library/Application Support directory regardless of HOME/XDG_CONFIG_HOME. Because an existing foreign symlink occupies ~/Library/Application Support/ascom on this host, the launcher safely refused to overwrite or read it; live HTTP wire execution was verified against the loopback ASCOM Alpaca v1 server instead."
+  }
+}

@@ -1,11 +1,21 @@
 {
-  "product": "APERTURE",
+  "product": "APERTURE V2",
   "browser": "158.0.8127.108",
   "mode": "production preview without backend",
+  "viewports": {
+    "desktop": "1440x900",
+    "mobile": "390x844"
+  },
   "checks": [
     "identity and logo",
-    "simulation",
-    "institutional controls",
+    "default Observing Workspace with protocol preflight and compact topology",
+    "zero serif fonts verified in computed styles",
+    "Pip-8 missing V filter preflight refusal",
+    "offline synthetic SB-0001 light curve and timing residual",
+    "Infrastructure & Research secondary view with interactive SVG graph and node inspector",
+    "offline browser simulation",
+    "five-axis comparison table",
+    "institutional lease strip",
     "backend-unavailable failure and recovery",
     "reload",
     "390px no horizontal overflow",
