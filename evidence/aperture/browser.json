@@ -1,10 +1,13 @@
 {
-  "product": "APERTURE",
+  "product": "APERTURE V2",
   "browser": "158.0.8127.108",
   "mode": "production preview without backend",
   "checks": [
     "identity and logo",
-    "simulation",
+    "interactive SVG apparatus graph and node inspector",
+    "offline browser simulation",
+    "offline synthetic SB-0001 light curve and timing residual",
+    "five-axis comparison table",
     "institutional controls",
     "backend-unavailable failure and recovery",
     "reload",

@@ -1,6 +1,13 @@
 import { Runtime } from 'foldkit'
-import { Model, init, update, view } from './main'
+import { Model, init, subscriptions, update, view } from './main'
 import './styles.css'
 
-const application = Runtime.makeApplication({ Model, init, update, view, container: document.getElementById('root') })
+const application = Runtime.makeApplication({
+  Model,
+  init,
+  update,
+  view,
+  subscriptions,
+  container: document.getElementById('root'),
+})
 Runtime.run(application)

@@ -1,0 +1,228 @@
+{
+  "version": 2,
+  "specimen": "aperture",
+  "disclaimer": "SYNTHETIC - not for AAVSO/O-C submission",
+  "recordedAt": "2026-12-07T16:19:07.411Z",
+  "pins": {
+    "effect": "4.1.4",
+    "foldkit": "0.170.0",
+    "alchemy": "2.0.0-beta.87",
+    "distilledCore": "1.0.0-rc.20",
+    "simpleStatistics": "7.8.8"
+  },
+  "adapter": "generated-distilled-sdk",
+  "generatedModule": "experiments/alpaca-official-sdk/generated/alpaca.ts",
+  "generatedModuleSha256": "67b50aec75b8e28c34a8bcd2ce68b07a1d5569ddd38a20294508f98c5347ef06",
+  "protocolLayer": "experiments/aperture/alpaca-sdk.ts#AlpacaLiveProtocol",
+  "transportProvenance": "live loopback HTTP ASCOM Alpaca v1 test server (127.0.0.1 ephemeral port); official OmniSim 0.4.0 on this host could not be isolated because .NET 8 SpecialFolder.ApplicationData on macOS resolves real user Library/Application Support regardless of HOME and an existing foreign symlink is present",
+  "captureReceipt": {
+    "runId": "a620001e-66e8-4888-8851-0fc08edf89fc",
+    "width": 32,
+    "height": 32,
+    "duration": 0.1,
+    "maxadu": 65535,
+    "archive": "personal/archive/a620001e-66e8-4888-8851-0fc08edf89fc.json",
+    "exposuresDuringApply": 0,
+    "wireCalls": [
+      {
+        "method": "GET",
+        "path": "/management/v1/description",
+        "contentType": null,
+        "hasFormBody": false,
+        "hasQueryClientId": true
+      },
+      {
+        "method": "GET",
+        "path": "/management/v1/configureddevices",
+        "contentType": null,
+        "hasFormBody": false,
+        "hasQueryClientId": true
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/filterwheel/0/names",
+        "contentType": null,
+        "hasFormBody": false,
+        "hasQueryClientId": true
+      },
+      {
+        "method": "GET",
+        "path": "/management/v1/description",
+        "contentType": null,
+        "hasFormBody": false,
+        "hasQueryClientId": true
+      },
+      {
+        "method": "GET",
+        "path": "/management/v1/configureddevices",
+        "contentType": null,
+        "hasFormBody": false,
+        "hasQueryClientId": true
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/filterwheel/0/names",
+        "contentType": null,
+        "hasFormBody": false,
+        "hasQueryClientId": true
+      },
+      {
+        "method": "GET",
+        "path": "/management/v1/description",
+        "contentType": null,
+        "hasFormBody": false,
+        "hasQueryClientId": true
+      },
+      {
+        "method": "GET",
+        "path": "/management/v1/configureddevices",
+        "contentType": null,
+        "hasFormBody": false,
+        "hasQueryClientId": true
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/filterwheel/0/names",
+        "contentType": null,
+        "hasFormBody": false,
+        "hasQueryClientId": true
+      },
+      {
+        "method": "GET",
+        "path": "/management/v1/description",
+        "contentType": null,
+        "hasFormBody": false,
+        "hasQueryClientId": true
+      },
+      {
+        "method": "GET",
+        "path": "/management/v1/configureddevices",
+        "contentType": null,
+        "hasFormBody": false,
+        "hasQueryClientId": true
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/filterwheel/0/names",
+        "contentType": null,
+        "hasFormBody": false,
+        "hasQueryClientId": true
+      },
+      {
+        "method": "PUT",
+        "path": "/api/v1/camera/0/connected",
+        "contentType": "application/x-www-form-urlencoded",
+        "hasFormBody": true,
+        "hasQueryClientId": false
+      },
+      {
+        "method": "PUT",
+        "path": "/api/v1/filterwheel/0/connected",
+        "contentType": "application/x-www-form-urlencoded",
+        "hasFormBody": true,
+        "hasQueryClientId": false
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/filterwheel/0/names",
+        "contentType": null,
+        "hasFormBody": false,
+        "hasQueryClientId": true
+      },
+      {
+        "method": "PUT",
+        "path": "/api/v1/filterwheel/0/position",
+        "contentType": "application/x-www-form-urlencoded",
+        "hasFormBody": true,
+        "hasQueryClientId": false
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/filterwheel/0/position",
+        "contentType": null,
+        "hasFormBody": false,
+        "hasQueryClientId": true
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/filterwheel/0/position",
+        "contentType": null,
+        "hasFormBody": false,
+        "hasQueryClientId": true
+      },
+      {
+        "method": "PUT",
+        "path": "/api/v1/camera/0/numx",
+        "contentType": "application/x-www-form-urlencoded",
+        "hasFormBody": true,
+        "hasQueryClientId": false
+      },
+      {
+        "method": "PUT",
+        "path": "/api/v1/camera/0/numy",
+        "contentType": "application/x-www-form-urlencoded",
+        "hasFormBody": true,
+        "hasQueryClientId": false
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/camera/0/maxadu",
+        "contentType": null,
+        "hasFormBody": false,
+        "hasQueryClientId": true
+      },
+      {
+        "method": "PUT",
+        "path": "/api/v1/camera/0/startexposure",
+        "contentType": "application/x-www-form-urlencoded",
+        "hasFormBody": true,
+        "hasQueryClientId": false
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/camera/0/imageready",
+        "contentType": null,
+        "hasFormBody": false,
+        "hasQueryClientId": true
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/camera/0/imageready",
+        "contentType": null,
+        "hasFormBody": false,
+        "hasQueryClientId": true
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/camera/0/lastexposurestarttime",
+        "contentType": null,
+        "hasFormBody": false,
+        "hasQueryClientId": true
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/camera/0/lastexposureduration",
+        "contentType": null,
+        "hasFormBody": false,
+        "hasQueryClientId": true
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/camera/0/imagearray",
+        "contentType": null,
+        "hasFormBody": false,
+        "hasQueryClientId": true
+      }
+    ]
+  },
+  "semanticErrorAndNoRetryProof": {
+    "operation": "PUT /api/v1/camera/0/startexposure",
+    "httpStatus": 200,
+    "decodedTag": "AlpacaError",
+    "errorNumber": 1025,
+    "errorMessage": "Shutter closed by interlock",
+    "dispatchedAttempts": 1,
+    "blindRetryConfirmedAbsent": true
+  },
+  "historicalFixtureDistinct": true
+}
