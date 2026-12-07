@@ -1,0 +1,7 @@
+{
+  "name": "alpaca-official-sdk-probe",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node verify.mjs" },
+  "dependencies": { "@distilled.cloud/core": "1.0.0-rc.20", "effect": "4.1.4", "yaml": "2.9.1" }
+}

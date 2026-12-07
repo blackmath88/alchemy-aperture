@@ -1,0 +1,348 @@
+{
+  "sourceRevision": "6b5d947ba49999027ab990ef7bc0fac444c6be5c",
+  "productRevision": "bd17a44b57baa2eec8c97b375b07353b47755725",
+  "files": [
+    {
+      "source": ".oxfmtrc.json",
+      "export": ".oxfmtrc.json",
+      "sourceSha256": "877517c917a35931a759c0ff48b5567325d009dba1480d72fbdf17e2a996a6f2",
+      "historical": false
+    },
+    {
+      "source": ".oxlintrc.json",
+      "export": ".oxlintrc.json",
+      "sourceSha256": "f1a30042e502408a0f20c789aad19861f46027e2d05337889ffc7d8692998883",
+      "historical": false
+    },
+    {
+      "source": "FOLDKIT.md",
+      "export": "FOLDKIT.md",
+      "sourceSha256": "7c0220e8026b2b908dffe40e07a9b0675429850f9bad86c33d9ea2d5857dc905",
+      "historical": false
+    },
+    {
+      "source": "THIRD-PARTY-NOTICES.md",
+      "export": "THIRD-PARTY-NOTICES.md",
+      "sourceSha256": "cac634ffc89215d3bd76227d1193f2f88a237cba194d343469320f3e63cebdaf",
+      "historical": false
+    },
+    {
+      "source": "evidence/supervisor-19/PARALLAX-institutional-receipt.json",
+      "export": "evidence/supervisor-19/PARALLAX-institutional-receipt.json",
+      "sourceSha256": "1cf0522c22efc339c017448180138b6f5ade125c04f744aa91cca2c27ee9cb07",
+      "historical": true
+    },
+    {
+      "source": "evidence/supervisor-19/PARALLAX-workspace.png",
+      "export": "evidence/supervisor-19/PARALLAX-workspace.png",
+      "sourceSha256": "9349c162cf84ce59f32317c9add5a0dbb6996e18ef4d97460b326104bf5fbdb4",
+      "historical": true
+    },
+    {
+      "source": "evidence/v1/parallax.fixture.json",
+      "export": "evidence/v1/parallax.fixture.json",
+      "sourceSha256": "7d80de424f718cb21631e1bcd3b6d92ad4ba7f8cd43c02a77a6653275125ce85",
+      "historical": true
+    },
+    {
+      "source": "evidence/v1/schema.json",
+      "export": "evidence/v1/schema.json",
+      "sourceSha256": "bd07447da71f09f4d3e70bf1d1ea0d705afb4e223eaa45243059493617b56146",
+      "historical": true
+    },
+    {
+      "source": "experiments/alpaca-official-sdk/AlpacaDeviceAPI_v1.yaml",
+      "export": "experiments/alpaca-official-sdk/AlpacaDeviceAPI_v1.yaml",
+      "sourceSha256": "d08d4bfe1a01da637a9084d6a26043d669f665ecee438f6923d078539e4b8276",
+      "historical": true
+    },
+    {
+      "source": "experiments/alpaca-official-sdk/DISTILLED-LICENSE",
+      "export": "experiments/alpaca-official-sdk/DISTILLED-LICENSE",
+      "sourceSha256": "50e6751797c50dedd75ef1b8a0d9e42f5f8472e9fbce91f34718e9f97b0c780a",
+      "historical": true
+    },
+    {
+      "source": "experiments/alpaca-official-sdk/README.md",
+      "export": "experiments/alpaca-official-sdk/README.md",
+      "sourceSha256": "1e1448fbe74ea87ae30ffe8f6d7bcee25b57950d78d437c8eb2472669602a7d9",
+      "historical": true
+    },
+    {
+      "source": "experiments/alpaca-official-sdk/errors.ts",
+      "export": "experiments/alpaca-official-sdk/errors.ts",
+      "sourceSha256": "3b9ac90e9b049cdf8e2ead540622271ab57f650f634540539ff365d7fc92ffbf",
+      "historical": true
+    },
+    {
+      "source": "experiments/alpaca-official-sdk/generate.mjs",
+      "export": "experiments/alpaca-official-sdk/generate.mjs",
+      "sourceSha256": "1449ada4d99bd561e06f2effdfa506f7877f6422fadb5dd62b960d99839edce5",
+      "historical": true
+    },
+    {
+      "source": "experiments/alpaca-official-sdk/generated/alpaca.ts",
+      "export": "experiments/alpaca-official-sdk/generated/alpaca.ts",
+      "sourceSha256": "67b50aec75b8e28c34a8bcd2ce68b07a1d5569ddd38a20294508f98c5347ef06",
+      "historical": true
+    },
+    {
+      "source": "experiments/alpaca-official-sdk/package-lock.json",
+      "export": "experiments/alpaca-official-sdk/package-lock.json",
+      "sourceSha256": "f52a817479e838501bac9fefae08a3179b18a589a2814ff80a728b9dd53cd320",
+      "historical": true
+    },
+    {
+      "source": "experiments/alpaca-official-sdk/package.json",
+      "export": "experiments/alpaca-official-sdk/package.json",
+      "sourceSha256": "0a11bdc8ea829c56b812c7c24a494d16ada39f4beb002f0134517704b92f7706",
+      "historical": true
+    },
+    {
+      "source": "experiments/alpaca-official-sdk/protocol.ts",
+      "export": "experiments/alpaca-official-sdk/protocol.ts",
+      "sourceSha256": "cd5e4e83b6e1c6fe46cd5afc9ba085cd6d8c2fea804112a27188895062e67658",
+      "historical": true
+    },
+    {
+      "source": "experiments/alpaca-official-sdk/receipt.json",
+      "export": "experiments/alpaca-official-sdk/receipt.json",
+      "sourceSha256": "ed0cb26c1303ce68e1c65d7d0bb617b45f285f52e767dc8afa243aa91d9a0242",
+      "historical": true
+    },
+    {
+      "source": "experiments/alpaca-official-sdk/retry.ts",
+      "export": "experiments/alpaca-official-sdk/retry.ts",
+      "sourceSha256": "beeb6081bbeea00433b644f1d5362638b96a8bda2f7facba413b680540f2145c",
+      "historical": true
+    },
+    {
+      "source": "experiments/alpaca-official-sdk/traits.ts",
+      "export": "experiments/alpaca-official-sdk/traits.ts",
+      "sourceSha256": "f98d467f9f388ab1f004b0a9d3d73f9eba9885a83eb6c3573ae01b6c28c9e5d4",
+      "historical": true
+    },
+    {
+      "source": "experiments/alpaca-official-sdk/verify.mjs",
+      "export": "experiments/alpaca-official-sdk/verify.mjs",
+      "sourceSha256": "dbcc00c09830eb6da1a05846b750adfd15c2ed7ee0b1cf2173e5c3a3359fda3d",
+      "historical": true
+    },
+    {
+      "source": "experiments/parallax/alpaca.ts",
+      "export": "experiments/aperture/alpaca.ts",
+      "sourceSha256": "970bfe0f44a1c031520cc9eb86cbc12edd25123b9cdc352178eece088cb0ea98",
+      "historical": false
+    },
+    {
+      "source": "experiments/parallax/cli.ts",
+      "export": "experiments/aperture/cli.ts",
+      "sourceSha256": "fcc272b45ada87c48fe3ed1d6693186f96e4b2a0acbdb02ea166368efa1c0031",
+      "historical": false
+    },
+    {
+      "source": "experiments/parallax/core.test.ts",
+      "export": "experiments/aperture/core.test.ts",
+      "sourceSha256": "4f7d1f8f41ce4b299910a8f717428f7b3d8e375949cf2f80620c858333736198",
+      "historical": false
+    },
+    {
+      "source": "experiments/parallax/infra.ts",
+      "export": "experiments/aperture/infra.ts",
+      "sourceSha256": "37adab09f6b9fc493a362f2f6afa54715d438d7c850c9da29a44396a5a395023",
+      "historical": false
+    },
+    {
+      "source": "experiments/parallax/lease-client.ts",
+      "export": "experiments/aperture/lease-client.ts",
+      "sourceSha256": "87a777fa4ca9dff23e2fe2476e0d4127a405c728baefd3dcfb5ac3080c30bd49",
+      "historical": false
+    },
+    {
+      "source": "experiments/parallax/lease.test.ts",
+      "export": "experiments/aperture/lease.test.ts",
+      "sourceSha256": "bb91960f5b5e1518d1abd1bea844137565ad2e53d5cc6d0afbdb059724e548d9",
+      "historical": false
+    },
+    {
+      "source": "experiments/parallax/lease.ts",
+      "export": "experiments/aperture/lease.ts",
+      "sourceSha256": "7704a2c85f9dcee45c2c3eac7f7ec2c65d1a0b778ff397f54b49afea604c3007",
+      "historical": false
+    },
+    {
+      "source": "experiments/parallax/model.ts",
+      "export": "experiments/aperture/model.ts",
+      "sourceSha256": "8d27ec0cc28164041e894a2a0e327461fc6310e80d869a8b33d546736b101528",
+      "historical": false
+    },
+    {
+      "source": "experiments/parallax/science.ts",
+      "export": "experiments/aperture/science.ts",
+      "sourceSha256": "776aa0f887c63752b2a577dab997d294181d8e5a56c114c4fbde0865d99d1a4d",
+      "historical": false
+    },
+    {
+      "source": "experiments/parallax/sdk/DISTILLED-LICENSE",
+      "export": "experiments/parallax/sdk/DISTILLED-LICENSE",
+      "sourceSha256": "50e6751797c50dedd75ef1b8a0d9e42f5f8472e9fbce91f34718e9f97b0c780a",
+      "historical": true
+    },
+    {
+      "source": "experiments/parallax/sdk/README.md",
+      "export": "experiments/parallax/sdk/README.md",
+      "sourceSha256": "700fe3fdd3d13980926362b8cfe5d01b355489ebdfc3775b42eec503ba602a98",
+      "historical": true
+    },
+    {
+      "source": "experiments/parallax/sdk/alpaca-shaped.openapi.json",
+      "export": "experiments/parallax/sdk/alpaca-shaped.openapi.json",
+      "sourceSha256": "d5c869c89967442ca659e9c5b332e0dfaf1c68a6b71b4243e79bc7befb605784",
+      "historical": true
+    },
+    {
+      "source": "experiments/parallax/sdk/evidence/generation.log",
+      "export": "experiments/parallax/sdk/evidence/generation.log",
+      "sourceSha256": "6bdfbf0e77d0ded40660775b374339156305c525deb23be2977a8b47f82e988d",
+      "historical": true
+    },
+    {
+      "source": "experiments/parallax/sdk/evidence/provenance.json",
+      "export": "experiments/parallax/sdk/evidence/provenance.json",
+      "sourceSha256": "5a7513dc213de2a877e1feb723289416e7e175affef1519de35a95095ebfd570",
+      "historical": true
+    },
+    {
+      "source": "experiments/parallax/sdk/evidence/regeneration.json",
+      "export": "experiments/parallax/sdk/evidence/regeneration.json",
+      "sourceSha256": "aa90cf53f8ba5214351f0d992ce59ebbe45421e64a6e74175c283a8c41f3b8b6",
+      "historical": true
+    },
+    {
+      "source": "experiments/parallax/sdk/generate.ts",
+      "export": "experiments/parallax/sdk/generate.ts",
+      "sourceSha256": "2c02f3817202c24fc8c65e64875cef352263eb2c4d148dc14dd0cda9db1d0727",
+      "historical": true
+    },
+    {
+      "source": "experiments/parallax/sdk/generated/alpaca.ts",
+      "export": "experiments/parallax/sdk/generated/alpaca.ts",
+      "sourceSha256": "97227a7fba606781770099c369d9e3cef4ca5d29f95df2f151d84470c29c28fe",
+      "historical": true
+    },
+    {
+      "source": "experiments/parallax/sdk/generated/smithy.json",
+      "export": "experiments/parallax/sdk/generated/smithy.json",
+      "sourceSha256": "10ee6175172638313c07045281955cfeb4c0301d1dcf54ae74713fea4415d774",
+      "historical": true
+    },
+    {
+      "source": "experiments/parallax/server.ts",
+      "export": "experiments/aperture/server.ts",
+      "sourceSha256": "6f53626aa0c6006e3b62559cbc5bf803277f44a1fd6d898d1c4a8bd13096ed42",
+      "historical": false
+    },
+    {
+      "source": "experiments/parallax/verify-live.ts",
+      "export": "experiments/aperture/verify-live.ts",
+      "sourceSha256": "f548d40438ac8e6a96d968ac0b68ca2f9f9195100584ed6b1546e0af0f05ae20",
+      "historical": false
+    },
+    {
+      "source": "experiments/parallax/workflow.ts",
+      "export": "experiments/aperture/workflow.ts",
+      "sourceSha256": "d44c8e3890255df3b09af5926c9b19d1306560ac05ce0c702f9ddafbd7815723",
+      "historical": false
+    },
+    {
+      "source": "package-lock.json",
+      "export": "package-lock.json",
+      "sourceSha256": "2e48ed6fb0e0ae3afbaf7e4d430d7d800e30355ba529535b8217d76b848bc5f4",
+      "historical": false
+    },
+    {
+      "source": "package.json",
+      "export": "package.json",
+      "sourceSha256": "75a1a0f526733b09c25ef014cebf3acd380f16d1d0ccda720425a1ed3663425e",
+      "historical": false
+    },
+    {
+      "source": "parallax.html",
+      "export": "index.html",
+      "sourceSha256": "db8b8594121c2da3d747d48975eb59e67ea4133450b2a8fad5fa3210df150ac9",
+      "historical": false
+    },
+    {
+      "source": "scripts/parallax-simulator.ts",
+      "export": "scripts/aperture-simulator.ts",
+      "sourceSha256": "129c25d4ad01f82950a10fc5b1b70aae7a154c8bf71f02358fa39d9ecb23d0a0",
+      "historical": false
+    },
+    {
+      "source": "src/domain/workshop.ts",
+      "export": "src/domain/workshop.ts",
+      "sourceSha256": "cb16d25ace9b889a352a0f0544d23d373fd77a8a20e2ba2169cbb6e6595710ce",
+      "historical": false
+    },
+    {
+      "source": "src/parallax/entry.ts",
+      "export": "src/aperture/entry.ts",
+      "sourceSha256": "e1046116a347d979d4113a332424b35b026889ade7ceb0aea65eccf99dd9d1e8",
+      "historical": false
+    },
+    {
+      "source": "src/parallax/env.d.ts",
+      "export": "src/aperture/env.d.ts",
+      "sourceSha256": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5",
+      "historical": false
+    },
+    {
+      "source": "src/parallax/main.ts",
+      "export": "src/aperture/main.ts",
+      "sourceSha256": "1774d05744a8e69b10aaddca0380ca1e19048dd464f6460048c5c8849d5704ad",
+      "historical": false
+    },
+    {
+      "source": "src/parallax/story.test.ts",
+      "export": "src/aperture/story.test.ts",
+      "sourceSha256": "b8e8d1228ceaf9b87e03d71eb32ef56ff231adeb4eac167b42766da5159b6064",
+      "historical": false
+    },
+    {
+      "source": "src/parallax/styles.css",
+      "export": "src/aperture/styles.css",
+      "sourceSha256": "fc3d22fcfd0b54e379135b1fdb9676797b59c73a60650d779145b421f4a56529",
+      "historical": false
+    },
+    {
+      "source": "src/vitest-setup.ts",
+      "export": "src/vitest-setup.ts",
+      "sourceSha256": "77a460a179fff1c4146a74484547860798c0ccb14af879afd104638afeb5fb74",
+      "historical": false
+    },
+    {
+      "source": "tsconfig.json",
+      "export": "tsconfig.json",
+      "sourceSha256": "4848d6a8c4dc7c7ada85fb2fe3b8ebd6da526d1e4984448dfc948269f4670e06",
+      "historical": false
+    },
+    {
+      "source": "vite.parallax.config.ts",
+      "export": "vite.config.ts",
+      "sourceSha256": "3352a23827247fc5b0abc102fc756f5129974db13fbf562a1a4e651dc8ee2e30",
+      "historical": false
+    },
+    {
+      "source": "vitest.config.ts",
+      "export": "vitest.config.ts",
+      "sourceSha256": "9773f09ccb83c24c88c05e732e3e7d77bdb8bdcc10b288cadfdc8d8ef16d1a34",
+      "historical": false
+    },
+    {
+      "source": "vitest.parallax.config.ts",
+      "export": "vitest.aperture.config.ts",
+      "sourceSha256": "3ea8e2eaf4bd94081e07a800d1707f42e5e4350e1202f10f9a63e280f1d1f968",
+      "historical": false
+    }
+  ]
+}

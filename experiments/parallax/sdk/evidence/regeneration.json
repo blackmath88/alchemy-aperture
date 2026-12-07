@@ -1,0 +1,16 @@
+{
+  "exitCode": 0,
+  "identical": true,
+  "files": [
+    "experiments/parallax/sdk/generated/alpaca.ts",
+    "experiments/parallax/sdk/generated/smithy.json"
+  ],
+  "before": [
+    "97227a7fba606781770099c369d9e3cef4ca5d29f95df2f151d84470c29c28fe",
+    "10ee6175172638313c07045281955cfeb4c0301d1dcf54ae74713fea4415d774"
+  ],
+  "after": [
+    "97227a7fba606781770099c369d9e3cef4ca5d29f95df2f151d84470c29c28fe",
+    "10ee6175172638313c07045281955cfeb4c0301d1dcf54ae74713fea4415d774"
+  ]
+}

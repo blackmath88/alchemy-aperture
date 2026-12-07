@@ -1,0 +1,536 @@
+{
+  "smithy": "2.0",
+  "metadata": {
+    "suppressions": [
+      {
+        "id": "HttpUriConflict",
+        "namespace": "*"
+      },
+      {
+        "id": "HttpMethodSemantics",
+        "namespace": "*"
+      },
+      {
+        "id": "UnreferencedShape",
+        "namespace": "*"
+      }
+    ]
+  },
+  "shapes": {
+    "parallax.fictional#GetConnectedRequest": {
+      "type": "structure",
+      "members": {
+        "device_number": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        },
+        "ClientID": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#httpQuery": "ClientID"
+          }
+        },
+        "ClientTransactionID": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#httpQuery": "ClientTransactionID"
+          }
+        }
+      },
+      "traits": {
+        "smithy.api#input": {}
+      }
+    },
+    "parallax.fictional#GetConnectedResponse": {
+      "type": "structure",
+      "members": {
+        "ErrorNumber": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "ErrorMessage": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "ClientTransactionID": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "ServerTransactionID": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "Value": {
+          "target": "smithy.api#Boolean"
+        }
+      },
+      "traits": {
+        "smithy.api#output": {}
+      }
+    },
+    "parallax.fictional#GetConnected": {
+      "type": "operation",
+      "input": {
+        "target": "parallax.fictional#GetConnectedRequest"
+      },
+      "output": {
+        "target": "parallax.fictional#GetConnectedResponse"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "GET",
+          "uri": "/api/v1/camera/{device_number}/connected",
+          "code": 200
+        }
+      },
+      "__input": "parallax.fictional#GetConnectedRequest",
+      "__output": "parallax.fictional#GetConnectedResponse"
+    },
+    "parallax.fictional#GetImagereadyRequest": {
+      "type": "structure",
+      "members": {
+        "device_number": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        },
+        "ClientID": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#httpQuery": "ClientID"
+          }
+        },
+        "ClientTransactionID": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#httpQuery": "ClientTransactionID"
+          }
+        }
+      },
+      "traits": {
+        "smithy.api#input": {}
+      }
+    },
+    "parallax.fictional#GetImagereadyResponse": {
+      "type": "structure",
+      "members": {
+        "ErrorNumber": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "ErrorMessage": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "ClientTransactionID": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "ServerTransactionID": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "Value": {
+          "target": "smithy.api#Boolean"
+        }
+      },
+      "traits": {
+        "smithy.api#output": {}
+      }
+    },
+    "parallax.fictional#GetImageready": {
+      "type": "operation",
+      "input": {
+        "target": "parallax.fictional#GetImagereadyRequest"
+      },
+      "output": {
+        "target": "parallax.fictional#GetImagereadyResponse"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "GET",
+          "uri": "/api/v1/camera/{device_number}/imageready",
+          "code": 200
+        }
+      },
+      "__input": "parallax.fictional#GetImagereadyRequest",
+      "__output": "parallax.fictional#GetImagereadyResponse"
+    },
+    "parallax.fictional#GetMaxaduRequest": {
+      "type": "structure",
+      "members": {
+        "device_number": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        },
+        "ClientID": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#httpQuery": "ClientID"
+          }
+        },
+        "ClientTransactionID": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#httpQuery": "ClientTransactionID"
+          }
+        }
+      },
+      "traits": {
+        "smithy.api#input": {}
+      }
+    },
+    "parallax.fictional#GetMaxaduResponse": {
+      "type": "structure",
+      "members": {
+        "ErrorNumber": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "ErrorMessage": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "ClientTransactionID": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "ServerTransactionID": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "Value": {
+          "target": "smithy.api#Double"
+        }
+      },
+      "traits": {
+        "smithy.api#output": {}
+      }
+    },
+    "parallax.fictional#GetMaxadu": {
+      "type": "operation",
+      "input": {
+        "target": "parallax.fictional#GetMaxaduRequest"
+      },
+      "output": {
+        "target": "parallax.fictional#GetMaxaduResponse"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "GET",
+          "uri": "/api/v1/camera/{device_number}/maxadu",
+          "code": 200
+        }
+      },
+      "__input": "parallax.fictional#GetMaxaduRequest",
+      "__output": "parallax.fictional#GetMaxaduResponse"
+    },
+    "parallax.fictional#GetLastexposuredurationRequest": {
+      "type": "structure",
+      "members": {
+        "device_number": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        },
+        "ClientID": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#httpQuery": "ClientID"
+          }
+        },
+        "ClientTransactionID": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#httpQuery": "ClientTransactionID"
+          }
+        }
+      },
+      "traits": {
+        "smithy.api#input": {}
+      }
+    },
+    "parallax.fictional#GetLastexposuredurationResponse": {
+      "type": "structure",
+      "members": {
+        "ErrorNumber": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "ErrorMessage": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "ClientTransactionID": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "ServerTransactionID": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "Value": {
+          "target": "smithy.api#Double"
+        }
+      },
+      "traits": {
+        "smithy.api#output": {}
+      }
+    },
+    "parallax.fictional#GetLastexposureduration": {
+      "type": "operation",
+      "input": {
+        "target": "parallax.fictional#GetLastexposuredurationRequest"
+      },
+      "output": {
+        "target": "parallax.fictional#GetLastexposuredurationResponse"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "GET",
+          "uri": "/api/v1/camera/{device_number}/lastexposureduration",
+          "code": 200
+        }
+      },
+      "__input": "parallax.fictional#GetLastexposuredurationRequest",
+      "__output": "parallax.fictional#GetLastexposuredurationResponse"
+    },
+    "parallax.fictional#GetLastexposurestarttimeRequest": {
+      "type": "structure",
+      "members": {
+        "device_number": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        },
+        "ClientID": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#httpQuery": "ClientID"
+          }
+        },
+        "ClientTransactionID": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#httpQuery": "ClientTransactionID"
+          }
+        }
+      },
+      "traits": {
+        "smithy.api#input": {}
+      }
+    },
+    "parallax.fictional#GetLastexposurestarttimeResponse": {
+      "type": "structure",
+      "members": {
+        "ErrorNumber": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "ErrorMessage": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "ClientTransactionID": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "ServerTransactionID": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "Value": {
+          "target": "smithy.api#String"
+        }
+      },
+      "traits": {
+        "smithy.api#output": {}
+      }
+    },
+    "parallax.fictional#GetLastexposurestarttime": {
+      "type": "operation",
+      "input": {
+        "target": "parallax.fictional#GetLastexposurestarttimeRequest"
+      },
+      "output": {
+        "target": "parallax.fictional#GetLastexposurestarttimeResponse"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "GET",
+          "uri": "/api/v1/camera/{device_number}/lastexposurestarttime",
+          "code": 200
+        }
+      },
+      "__input": "parallax.fictional#GetLastexposurestarttimeRequest",
+      "__output": "parallax.fictional#GetLastexposurestarttimeResponse"
+    },
+    "parallax.fictional#StartExposureRequest": {
+      "type": "structure",
+      "members": {
+        "device_number": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        },
+        "Duration": {
+          "target": "smithy.api#Double",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "Light": {
+          "target": "smithy.api#Boolean",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "ClientID": {
+          "target": "smithy.api#Integer"
+        },
+        "ClientTransactionID": {
+          "target": "smithy.api#Integer"
+        }
+      },
+      "traits": {
+        "smithy.api#input": {}
+      }
+    },
+    "parallax.fictional#StartExposureResponse": {
+      "type": "structure",
+      "members": {
+        "ErrorNumber": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "ErrorMessage": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "ClientTransactionID": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "ServerTransactionID": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "Value": {
+          "target": "smithy.api#Boolean"
+        }
+      },
+      "traits": {
+        "smithy.api#output": {}
+      }
+    },
+    "parallax.fictional#StartExposure": {
+      "type": "operation",
+      "input": {
+        "target": "parallax.fictional#StartExposureRequest"
+      },
+      "output": {
+        "target": "parallax.fictional#StartExposureResponse"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "PUT",
+          "uri": "/api/v1/camera/{device_number}/startexposure",
+          "code": 200
+        },
+        "com.distilled.openapi#contentType": "form-urlencoded"
+      },
+      "__input": "parallax.fictional#StartExposureRequest",
+      "__output": "parallax.fictional#StartExposureResponse"
+    },
+    "parallax.fictional#Parallax": {
+      "type": "service",
+      "version": "0.1.0",
+      "operations": [
+        {
+          "target": "parallax.fictional#GetConnected"
+        },
+        {
+          "target": "parallax.fictional#GetImageready"
+        },
+        {
+          "target": "parallax.fictional#GetMaxadu"
+        },
+        {
+          "target": "parallax.fictional#GetLastexposureduration"
+        },
+        {
+          "target": "parallax.fictional#GetLastexposurestarttime"
+        },
+        {
+          "target": "parallax.fictional#StartExposure"
+        }
+      ],
+      "traits": {
+        "smithy.api#title": "PARALLAX fictional Alpaca-shaped camera subset",
+        "smithy.api#documentation": "Own minimal model inspired by ASCOM Alpaca v12. Not an official spec or complete device interface."
+      }
+    }
+  }
+}

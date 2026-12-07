@@ -1,0 +1,17 @@
+{
+  "product": "APERTURE",
+  "browser": "158.0.8127.108",
+  "mode": "production preview without backend",
+  "checks": [
+    "identity and logo",
+    "simulation",
+    "institutional controls",
+    "backend-unavailable failure and recovery",
+    "reload",
+    "390px no horizontal overflow",
+    "keyboard focus",
+    "no page errors",
+    "no off-origin requests"
+  ],
+  "liveSimulator": false
+}

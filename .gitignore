@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.aperture-runtime/
+.aperture-scratch/
+.env
+.env.*
+.DS_Store

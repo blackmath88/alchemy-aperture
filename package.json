@@ -1,0 +1,51 @@
+{
+  "name": "alchemy-aperture",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "api": "ALCHEMY_TELEMETRY_DISABLED=1 DO_NOT_TRACK=1 node experiments/aperture/server.ts",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run && vitest run --config vitest.aperture.config.ts",
+    "lint": "oxlint src",
+    "simulator": "node scripts/aperture-simulator.ts",
+    "cli": "ALCHEMY_TELEMETRY_DISABLED=1 DO_NOT_TRACK=1 node experiments/aperture/cli.ts",
+    "verify:live": "node experiments/aperture/verify-live.ts",
+    "sdk:setup": "node scripts/setup-generator.mjs",
+    "sdk:test": "npm --prefix experiments/alpaca-official-sdk test -- ../../.aperture-scratch/distilled/upstream",
+    "test:browser": "node scripts/browser-check.mjs"
+  },
+  "dependencies": {
+    "@effect/platform-browser": "4.1.4",
+    "@foldkit/ui": "0.170.0",
+    "effect": "4.1.4",
+    "foldkit": "0.170.0",
+    "simple-statistics": "7.8.8"
+  },
+  "devDependencies": {
+    "@effect/platform-node": "4.1.4",
+    "@foldkit/devtools": "0.170.0",
+    "@foldkit/oxlint-plugin": "0.15.4",
+    "@foldkit/vite-plugin": "0.29.0",
+    "@types/node": "24.19.2",
+    "alchemy": "2.0.0-beta.87",
+    "happy-dom": "20.14.6",
+    "oxfmt": "0.66.0",
+    "oxlint": "1.85.0",
+    "playwright": "1.56.1",
+    "typescript": "7.0.2",
+    "vite": "8.3.8",
+    "vitest": "5.1.1"
+  },
+  "description": "APERTURE \u2014 Infrastructure for discovery",
+  "engines": {
+    "node": "^24.12.0 || >=26.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/blackmath88/alchemy-aperture.git"
+  }
+}

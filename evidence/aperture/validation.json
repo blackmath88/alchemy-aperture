@@ -1,0 +1,45 @@
+{
+  "product": "APERTURE",
+  "version": "0.1.0",
+  "recordedDate": "2026-12-07",
+  "sourceRevision": "6b5d947ba49999027ab990ef7bc0fac444c6be5c",
+  "runtime": {
+    "node": "25.8.2",
+    "npm": "11.11.1",
+    "supportedNodeWarning": "Vitest excludes Node 25; supported Node 24.12+ or 26+ rerun outstanding"
+  },
+  "checks": {
+    "cleanNpmCi": "passed",
+    "typecheck": "passed",
+    "uiTests": 6,
+    "backendTests": 12,
+    "lint": "passed",
+    "build": {
+      "status": "passed",
+      "modules": 491
+    },
+    "browser": "passed; see browser.json",
+    "officialSdk": {
+      "generations": 2,
+      "operations": 264,
+      "generatedSha256": "67b50aec75b8e28c34a8bcd2ce68b07a1d5569ddd38a20294508f98c5347ef06",
+      "fixtureOutcomes": [
+        "HTTP200 ErrorNumber0 success",
+        "HTTP200 ErrorNumber1025 typed failure"
+      ]
+    },
+    "historicalSdk": {
+      "operations": 6,
+      "regeneratedByteIdentically": true
+    }
+  },
+  "freshLiveSimulator": false,
+  "freshLiveSimulatorReason": "Existing ASCOM app-data belongs to another checkout; left untouched",
+  "historicalReceipt": "../supervisor-19/PARALLAX-institutional-receipt.json",
+  "buildArtifacts": {
+    "aperture.svg": "11d879c677b09a76695486e045837a1c98c637ead16f3b492d85c3321811a278",
+    "assets/index-B6r5dkc0.css": "1bcf4ae949e8c4cd2cede4793ccab4c5b62960f1a0de8f2bf8ef3aadeba1917f",
+    "assets/index-BuouR2cu.js": "beb626fb28720d5cb6162909007f7634ccd8d19b94c1ee84fa81c9f13bc65f93",
+    "index.html": "58c61316da3e5f185982a4b57dc3dbcb080cd626720342456cd555143956aa24"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "officialSimulator": true,
+  "plan": [
+    {
+      "id": "InstrumentBinding",
+      "action": "create"
+    },
+    {
+      "id": "Archive1",
+      "action": "create"
+    }
+  ],
+  "observation": {
+    "runId": "d2d106ac-0756-4aa7-954f-73e1a96d6510",
+    "exposureStart": "2026-12-07T13:48:52",
+    "duration": 0.102335,
+    "maxadu": 65535,
+    "width": 32,
+    "height": 32,
+    "archive": "institution/archive/d2d106ac-0756-4aa7-954f-73e1a96d6510.json"
+  },
+  "archived": true,
+  "wrongHolderDenied": true,
+  "revokedDenied": true,
+  "archivedEvidence": "official Alpaca simulator pixels; not calibrated photometry"
+}

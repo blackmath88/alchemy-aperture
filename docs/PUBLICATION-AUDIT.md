@@ -1,0 +1,13 @@
+# Publication audit
+
+The export is a selected source tree, not a Git clone or history rewrite. No private Git history, sibling application, agent conversation, private research dossier, deployment configuration, runtime state, capability token, downloaded simulator binary or vendored compiler checkout belongs in the publication set. `.gitignore` excludes build outputs, installed dependencies and scratch/runtime directories.
+
+The source snapshot is `6b5d947ba49999027ab990ef7bc0fac444c6be5c`; product evidence checkpoint is `bd17a44b57baa2eec8c97b375b07353b47755725`. `extraction.json` maps selected original files to export paths and records original SHA-256 values. Historical files marked there remain byte-for-byte; active code is rebranded. Public docs replace private planning and conversation context with a bounded explanation of the implemented system.
+
+Omitted historical files include machine-specific test/install logs, the large live transcript containing an absolute account path, and institutional validation notes identifying a local machine. Their source originals remain untouched. The safe institutional simulator receipt, original product screenshot, six-operation compiler evidence, official generated SDK and transport receipt are retained. No evidence was silently edited to make a historical PARALLAX run appear to be APERTURE.
+
+The audit scans all publication text for local account paths, private host/repository identifiers, common credential formats and filesystem/private dependency declarations. Both lockfiles use public npm registry tarballs. All local imports resolve through the standalone application or isolated SDK package. The only runtime download sources are pinned public simulator/.NET releases and the pinned public Distilled compiler. Browser checks recorded no off-origin requests. The retained and new PNG screenshots were visually inspected and contain only synthetic product UI.
+
+Third-party licensing: ASCOM MIT notice is embedded in the official spec; both SDK experiments carry Distilled Apache-2.0 LICENSE and NOTICE; the inherited learning code's MIT notice remains in THIRD-PARTY-NOTICES.md. Original SVG artwork uses no third-party artwork or fonts. Dependency lockfiles retain license metadata. The simulator binaries are downloaded, not bundled. A project-wide license was not present in the source and was not invented during extraction: the publication owner must select one if granting open-source rights.
+
+Publication remains pending parent review. No push or deployment was performed. Audit results are bounded checks, not a guarantee that every possible credential encoding can be detected.

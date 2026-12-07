@@ -1,0 +1,415 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "PARALLAX fictional Alpaca-shaped camera subset",
+    "version": "0.1.0",
+    "description": "Own minimal model inspired by ASCOM Alpaca v12. Not an official spec or complete device interface."
+  },
+  "paths": {
+    "/api/v1/camera/{device_number}/connected": {
+      "get": {
+        "operationId": "getConnected",
+        "parameters": [
+          {
+            "name": "device_number",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "ClientID",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "ClientTransactionID",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Alpaca envelope, ErrorNumber must be checked separately",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "ErrorNumber",
+                    "ErrorMessage",
+                    "ClientTransactionID",
+                    "ServerTransactionID"
+                  ],
+                  "properties": {
+                    "ErrorNumber": {
+                      "type": "integer"
+                    },
+                    "ErrorMessage": {
+                      "type": "string"
+                    },
+                    "ClientTransactionID": {
+                      "type": "integer"
+                    },
+                    "ServerTransactionID": {
+                      "type": "integer"
+                    },
+                    "Value": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/camera/{device_number}/imageready": {
+      "get": {
+        "operationId": "getImageready",
+        "parameters": [
+          {
+            "name": "device_number",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "ClientID",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "ClientTransactionID",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Alpaca envelope, ErrorNumber must be checked separately",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "ErrorNumber",
+                    "ErrorMessage",
+                    "ClientTransactionID",
+                    "ServerTransactionID"
+                  ],
+                  "properties": {
+                    "ErrorNumber": {
+                      "type": "integer"
+                    },
+                    "ErrorMessage": {
+                      "type": "string"
+                    },
+                    "ClientTransactionID": {
+                      "type": "integer"
+                    },
+                    "ServerTransactionID": {
+                      "type": "integer"
+                    },
+                    "Value": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/camera/{device_number}/maxadu": {
+      "get": {
+        "operationId": "getMaxadu",
+        "parameters": [
+          {
+            "name": "device_number",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "ClientID",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "ClientTransactionID",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Alpaca envelope, ErrorNumber must be checked separately",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "ErrorNumber",
+                    "ErrorMessage",
+                    "ClientTransactionID",
+                    "ServerTransactionID"
+                  ],
+                  "properties": {
+                    "ErrorNumber": {
+                      "type": "integer"
+                    },
+                    "ErrorMessage": {
+                      "type": "string"
+                    },
+                    "ClientTransactionID": {
+                      "type": "integer"
+                    },
+                    "ServerTransactionID": {
+                      "type": "integer"
+                    },
+                    "Value": {
+                      "type": "number"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/camera/{device_number}/lastexposureduration": {
+      "get": {
+        "operationId": "getLastexposureduration",
+        "parameters": [
+          {
+            "name": "device_number",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "ClientID",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "ClientTransactionID",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Alpaca envelope, ErrorNumber must be checked separately",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "ErrorNumber",
+                    "ErrorMessage",
+                    "ClientTransactionID",
+                    "ServerTransactionID"
+                  ],
+                  "properties": {
+                    "ErrorNumber": {
+                      "type": "integer"
+                    },
+                    "ErrorMessage": {
+                      "type": "string"
+                    },
+                    "ClientTransactionID": {
+                      "type": "integer"
+                    },
+                    "ServerTransactionID": {
+                      "type": "integer"
+                    },
+                    "Value": {
+                      "type": "number"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/camera/{device_number}/lastexposurestarttime": {
+      "get": {
+        "operationId": "getLastexposurestarttime",
+        "parameters": [
+          {
+            "name": "device_number",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "ClientID",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "ClientTransactionID",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Alpaca envelope, ErrorNumber must be checked separately",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "ErrorNumber",
+                    "ErrorMessage",
+                    "ClientTransactionID",
+                    "ServerTransactionID"
+                  ],
+                  "properties": {
+                    "ErrorNumber": {
+                      "type": "integer"
+                    },
+                    "ErrorMessage": {
+                      "type": "string"
+                    },
+                    "ClientTransactionID": {
+                      "type": "integer"
+                    },
+                    "ServerTransactionID": {
+                      "type": "integer"
+                    },
+                    "Value": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/camera/{device_number}/startexposure": {
+      "put": {
+        "operationId": "startExposure",
+        "parameters": [
+          {
+            "name": "device_number",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "Duration",
+                  "Light"
+                ],
+                "properties": {
+                  "Duration": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "Light": {
+                    "type": "boolean"
+                  },
+                  "ClientID": {
+                    "type": "integer"
+                  },
+                  "ClientTransactionID": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Accepted or rejected envelope; never retry automatically",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "ErrorNumber",
+                    "ErrorMessage",
+                    "ClientTransactionID",
+                    "ServerTransactionID"
+                  ],
+                  "properties": {
+                    "ErrorNumber": {
+                      "type": "integer"
+                    },
+                    "ErrorMessage": {
+                      "type": "string"
+                    },
+                    "ClientTransactionID": {
+                      "type": "integer"
+                    },
+                    "ServerTransactionID": {
+                      "type": "integer"
+                    },
+                    "Value": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

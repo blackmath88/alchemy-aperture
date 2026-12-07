@@ -1,0 +1,27 @@
+{
+  "generatorRepository": "https://github.com/alchemy-run/distilled",
+  "generatorRevision": "fc948a0d9cc4912e8b029ced81f0531e545dbccc",
+  "generatorLicense": "Apache-2.0",
+  "node": "25.8.2",
+  "effect": "4.1.4",
+  "command": "node experiments/parallax/sdk/generate.ts .parallax-scratch/distilled/upstream",
+  "generationExitCode": 0,
+  "operations": 6,
+  "currentRuntime": {
+    "package": "@distilled.cloud/core@1.0.0-rc.23",
+    "installExitCode": 1,
+    "result": "ERESOLVE: requires Effect ~4.1.7"
+  },
+  "olderRuntime": {
+    "package": "@distilled.cloud/core@1.0.0-rc.20",
+    "installExitCode": 0,
+    "peerEffect": "^4.1.2",
+    "transportVerified": false
+  },
+  "generatedTransportVerified": false,
+  "sha256": {
+    "alpaca-shaped.openapi.json": "d5c869c89967442ca659e9c5b332e0dfaf1c68a6b71b4243e79bc7befb605784",
+    "generated/alpaca.ts": "97227a7fba606781770099c369d9e3cef4ca5d29f95df2f151d84470c29c28fe",
+    "generated/smithy.json": "10ee6175172638313c07045281955cfeb4c0301d1dcf54ae74713fea4415d774"
+  }
+}

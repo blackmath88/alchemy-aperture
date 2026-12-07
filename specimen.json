@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "id": "aperture",
+  "name": "APERTURE",
+  "tagline": "Infrastructure for discovery",
+  "version": "0.1.0",
+  "formerly": "PARALLAX",
+  "sourceRevision": "6b5d947ba49999027ab990ef7bc0fac444c6be5c",
+  "productRevision": "bd17a44b57baa2eec8c97b375b07353b47755725",
+  "build": {
+    "command": "npm run build",
+    "artifact": "dist/",
+    "entry": "index.html"
+  },
+  "preview": {
+    "command": "npm run preview",
+    "url": "http://127.0.0.1:4320/",
+    "requiresBackendForObservations": true
+  },
+  "browserArtifacts": [
+    {
+      "path": "evidence/aperture/desktop.png",
+      "provenance": "APERTURE production preview, backend unavailable"
+    },
+    {
+      "path": "evidence/aperture/mobile.png",
+      "provenance": "APERTURE production preview at 390px, backend unavailable"
+    },
+    {
+      "path": "evidence/supervisor-19/PARALLAX-workspace.png",
+      "provenance": "historical PARALLAX screenshot; not APERTURE validation"
+    }
+  ],
+  "capabilities": [
+    "capability-refusal",
+    "local-alchemy-binding-and-archive",
+    "official-omnisim-client",
+    "independent-process-leases",
+    "observation-receipts",
+    "synthetic-uncertainty-analysis",
+    "manual-effect-comparison",
+    "official-sdk-generation-and-transport-fixture"
+  ],
+  "scales": {
+    "personal": "implemented local simulator",
+    "institutional": "implemented local file lease",
+    "global": "vision only"
+  },
+  "graph": {
+    "resources": [
+      "InstrumentBinding",
+      "Archive1",
+      "Archive2 (alternate profile)"
+    ],
+    "edges": [
+      [
+        "InstrumentBinding",
+        "Camera"
+      ],
+      [
+        "Archive1",
+        "Archive"
+      ],
+      [
+        "Archive2 (alternate profile)",
+        "Archive"
+      ],
+      [
+        "Camera",
+        "scienceWorkflow"
+      ],
+      [
+        "Archive",
+        "scienceWorkflow"
+      ]
+    ],
+    "provenance": "declared composition; not a measured live graph"
+  },
+  "evidence": {
+    "schema": "evidence/v1/schema.json",
+    "fixture": "evidence/v1/aperture.fixture.json",
+    "runtimeReceipts": [
+      "evidence/supervisor-19/PARALLAX-institutional-receipt.json"
+    ],
+    "sdkReceipt": "experiments/alpaca-official-sdk/receipt.json",
+    "provenance": "historical recorded simulator and generated in-memory fixture; see handoff for new checks",
+    "currentValidation": "evidence/aperture/validation.json"
+  },
+  "limitations": [
+    "No physical hardware or production identity",
+    "Local file leases are not native Alchemy Domain",
+    "Generated fixture is not live OmniSim client",
+    "Scientific uncertainty illustrative, uncalibrated",
+    "Global scale and five-pair advantage benchmark unimplemented"
+  ]
+}

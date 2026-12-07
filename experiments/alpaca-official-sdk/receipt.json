@@ -1,0 +1,32 @@
+{
+  "operations": 264,
+  "generations": 2,
+  "sha256": "67b50aec75b8e28c34a8bcd2ce68b07a1d5569ddd38a20294508f98c5347ef06",
+  "operation": "putCameraDeviceNumberStartexposure",
+  "calls": [
+    {
+      "path": "/api/v1/camera/2/startexposure",
+      "method": "PUT",
+      "form": {
+        "ClientID": "3",
+        "ClientTransactionID": "7",
+        "Duration": "0.125",
+        "Light": "false"
+      },
+      "status": 200,
+      "number": 0
+    },
+    {
+      "path": "/api/v1/camera/2/startexposure",
+      "method": "PUT",
+      "form": {
+        "ClientID": "3",
+        "ClientTransactionID": "7",
+        "Duration": "0.125",
+        "Light": "false"
+      },
+      "status": 200,
+      "number": 1025
+    }
+  ]
+}

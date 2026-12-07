@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "specimen": "parallax",
+  "profile": "institution",
+  "pins": {
+    "baseline": "ca756b58ac7736b87361abf72db0d60c4d4d8412"
+  },
+  "capability": "expose",
+  "implementation": "loopback-alpaca",
+  "authority": "research-client",
+  "owner": "parallax",
+  "mode": "fixture",
+  "plan": {
+    "resources": [
+      "workspace",
+      "loopback-alpaca"
+    ],
+    "edges": [
+      [
+        "loopback-alpaca",
+        "workspace"
+      ]
+    ],
+    "outputs": {
+      "binding": "loopback-alpaca"
+    },
+    "provenance": "illustrative"
+  },
+  "runtime": {
+    "bindings": {
+      "expose": "loopback-alpaca"
+    },
+    "provenance": "illustrative"
+  },
+  "receipt": {
+    "operation": "expose",
+    "outcome": "denied",
+    "error": "lease-revoked",
+    "provenance": "illustrative"
+  },
+  "comparison": {
+    "measured": false
+  }
+}
