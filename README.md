@@ -1,5 +1,7 @@
 # APERTURE
 
+[The reservation ends, the observation stays](GENESIS.md) · how the question moved from a photograph to a telescope.
+
 **Infrastructure for discovery.** A working Foldkit research workspace for expressing a scientific workflow, resolving its capabilities, preparing instrument bindings and archives, then inspecting what actually ran. Formerly **PARALLAX**; historical evidence retains that name.
 
 APERTURE uses Effect 4.1.4, Foldkit 0.170.0 and Alchemy 2.0.0-beta.87. It prepares local filesystem resources through the real Alchemy engine and explicitly observes the official ASCOM OmniSim simulator. It never provisions a telescope or operates physical hardware.
