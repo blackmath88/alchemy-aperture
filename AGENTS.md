@@ -1,5 +1,7 @@
 # APERTURE development
 
+Programme context: read https://github.com/blackmath88/grimoire-effect-foldkit-alchemy/blob/main/AGENT-BRIEF.md first.
+
 Read FOLDKIT.md before editing. Preserve Foldkit model/message/update/view conventions and Effect services. Read installed node_modules/effect/AGENTS.md for version-matched guidance.
 
 subtree_prompted: true
